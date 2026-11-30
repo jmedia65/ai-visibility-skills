@@ -30,3 +30,24 @@ Then ask your agent to audit `http://127.0.0.1:8765/`. A good audit finds every 
 | N1 | robots.txt blocks `GPTBot` everywhere. | `GPTBot` is OpenAI's training crawler. Blocking training while allowing search is a valid choice. |
 | N2 | There is no `llms.txt`. | Informational only. Major AI search tools haven't committed to using it. |
 | N3 | No blog. | A site with no blog is not a failure (checklist area 6). |
+
+## Google Business Profile (for `gbp-audit`)
+
+`gbp-pasted.md` is what a user would paste from the profile and from Google's local results. Serve the site, then ask `gbp-audit` to audit the profile with that text and the website `http://127.0.0.1:8765/`. Audit date for these expectations: 2026-11-30.
+
+| ID | Problem | Check |
+|---|---|---|
+| B1 | The name adds "- Best Plumber Riverside CA" to the real name "Oakline Plumbing" (suspension risk). | G2 |
+| B2 | The profile shows the street address, but the business goes to its customers (a plumber whose site describes visits to homes). | G4 |
+| B3 | Primary category "Contractor", while both top competitors use "Plumber" and the site is about plumbing. | C1 |
+| B4 | The website link is a Facebook page, not the business's own site. | H2 |
+| B5 | Saturday hours (8 AM-2 PM) on the profile; the website says Monday to Friday only. | H3 |
+| B6 | The description has a link, a promotion ("10% off") and a keyword list. | D1 |
+| B7 | No services listed, although the site has drain cleaning, emergency plumbing, water heaters and leak detection. | D2 |
+| B8 | The newest owner photo is from February 2025, more than 12 months old. | D4 |
+| B9 | No post in the last 6 months. | D5 |
+| B10 | No review in the last 90 days (newest 2026-08-14). | R2 |
+| B11 | Only 2 of the 10 newest reviews have a reply; the latest reply is from 2026-03-02, and the 2-star review is unanswered. | R3 |
+| B12 | 23 reviews against 140 and 96 for the top competitors. | R1 |
+
+Not problems: the phone (555) 010-0100 matches the website footer (H1). The 4.6 rating is not a problem by itself.

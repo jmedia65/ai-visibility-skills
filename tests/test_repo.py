@@ -103,6 +103,21 @@ class TestSkills(unittest.TestCase):
             for rel in set(re.findall(r"`((?:references|scripts|examples)/[\w./-]+)`", text)):
                 self.assertTrue((d / rel).is_file(), f"{d.name}: SKILL.md mentions missing {rel}")
 
+    def test_script_imports_resolve(self):
+        # Each skill is installed on its own, so a script may only import the standard
+        # library or another script in the same skill's scripts/ folder.
+        stdlib = set(sys.stdlib_module_names)
+        for d in self.skill_dirs():
+            scripts = d / "scripts"
+            if not scripts.is_dir():
+                continue
+            local = {p.stem for p in scripts.glob("*.py")}
+            for py in scripts.glob("*.py"):
+                text = py.read_text(encoding="utf-8")
+                for mod in re.findall(r"^\s*(?:from|import)\s+([A-Za-z_]\w*)", text, re.M):
+                    self.assertTrue(mod in stdlib or mod in local or mod == "__future__",
+                                    f"{d.name}/scripts/{py.name} imports '{mod}', which isn't in the skill")
+
     def test_no_root_skill(self):
         # A SKILL.md at the root would make Claude Code load the repo as one skill.
         self.assertFalse((ROOT / "SKILL.md").exists())
