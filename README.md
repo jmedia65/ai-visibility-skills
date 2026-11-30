@@ -16,7 +16,7 @@ Built for the marketers, agencies, freelancers and consultants who look after de
 | [`ai-bot-access-check`](skills/ai-bot-access-check/SKILL.md) | Can ChatGPT, Claude, Perplexity and Google reach the site? Finds robots.txt and firewall blocks and gives a ready-to-paste fix. The agent version of the free [AI Bot Analyzer](https://ai-bot-analyzer.maxtermedia.com/?ref=ai-visibility-skills) | Available |
 | [`gbp-audit`](skills/gbp-audit/SKILL.md) | Google Business Profile audit against Google's own rules and the top local competitors, from a link or a few screenshots, with ready-to-paste drafts: description, categories, services, posts, review request and replies | Available |
 | [`ai-page-optimizer`](skills/ai-page-optimizer/SKILL.md) | Improves one page so Google, AI search and customers pick it, following Google's own guidance: drop-in rewrites, answers to real customer questions and corrected structured data | Available |
-| `ai-content-plan` | What to write next, based on the business's own site, customer questions and Search Console | Coming next |
+| [`ai-content-plan`](skills/ai-content-plan/SKILL.md) | What to publish or improve next, from customers' real questions, Search Console and the pages you already have: a 90-day plan with a brief per piece | Available |
 
 ⭐ **Star the repo** if it's useful. To hear when a new skill ships, click **Watch → Custom → Releases**.
 
@@ -112,8 +112,10 @@ The skills keep each business's facts and history together, so you can look afte
 ai-visibility/
   oakline-plumbing/
     profile.md                          name, website, town, services, profile link, competitors, voice
+    content-plan.md                     the living content plan, with what's done
     runs/
-      2026-12-02-ai-visibility-audit/   the report and the data behind it
+      2026-12-02-ai-visibility-audit/   each run's report and the data behind it
+      2026-12-09-gbp-audit/
   riverside-family-dental/
     ...
 ```
@@ -245,6 +247,32 @@ It reads the page, checks that search engines and AI search bots can reach it, a
 - **questions for the owner** where a fact is missing. It never invents prices, credentials or reviews, marking anything unconfirmed `[confirm]`, and it never removes required disclaimers.
 
 Run it inside the website's own code and it can make the edits for you, after showing you the changes. Here's a [sample report](skills/ai-page-optimizer/examples/sample-report.md) for a fictional plumber.
+
+## AI Content Plan
+
+What should the business publish or improve next? Not a generic topic list: a short, realistic plan built from its own evidence. Ask:
+
+```
+Plan what we should publish next for https://example.com
+```
+
+It asks for the questions customers ask most (the single most useful input), what you publish (blog, newsletter, social) and how much you can manage, and, recommended, your **Search Console** data:
+
+1. In Search Console, open **Performance** and pick a date range (3 months is a good start).
+2. Click **Export** → **Download CSV**.
+3. Send the downloaded zip as it is, or just these files from inside it: **`Queries.csv`**, **`Pages.csv`** and **`Filters.csv`**. The other files (Chart, Countries, Devices, Search appearance) aren't needed.
+
+If Search Console also shows the **Generative AI performance report**, export that too: it shows which pages already appear in Google's AI Overviews and AI Mode. No Search Console? It still works from the site and your customers' questions.
+
+You get:
+
+- **what the evidence says:** what's working, searches you're almost winning, what people ask, and gaps such as a main service with no page,
+- **a 90-day plan sized to your team**, with updates to pages that already rank before anything new,
+- **a brief for each piece:** the angle only this business can take, an outline, the facts the owner must supply (never invented), links, and a newsletter and two social posts to reuse it,
+- **a "not recommended" list**, such as near-identical pages for every nearby town, which Google treats as doorway pages,
+- **`content-plan.md`** in the business folder, a living plan the next run picks up.
+
+Here's a [sample report](skills/ai-content-plan/examples/sample-report.md) for a fictional plumber.
 
 ## Requirements
 

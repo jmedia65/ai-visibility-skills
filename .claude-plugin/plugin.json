@@ -1,7 +1,7 @@
 {
   "name": "ai-visibility-skills",
   "displayName": "AI Visibility Skills",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "Agent Skills for auditing and fixing how local and regulated service businesses show up in AI search (ChatGPT, Claude, Perplexity, Gemini, Google AI Overviews). Evidence for every finding, concrete next fixes.",
   "author": {
     "name": "Max Braglia",

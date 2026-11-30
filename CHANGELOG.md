@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.4.0 (2026-11-30)
+
+All five planned skills are now in the pack.
+
+- **New skill: `ai-content-plan`.** Plans what a business should publish or improve next from its own evidence: customers' real questions, Google Search Console data, the pages it already has and earlier audits. Decides for each topic whether to update a page, merge pages, add a section, write a new page or article, or skip it, and fits the result to the team's capacity. Gives a 90-day plan, a brief per piece (angle, outline, facts the owner must supply, links, newsletter and social reuse), a living `content-plan.md` in the business folder, and a "not recommended" list. Follows Google's spam policies: no doorway town pages, no scaled content, no word counts, no date changes without real updates (`references/content-rules.md`, checked 2026-11-30).
+- **`gsc_summary.py`:** reads a Search Console CSV export (the zip, the folder, or `Queries.csv`, `Pages.csv` and `Filters.csv`) and lists top searches, searches at positions 5-20, question and price searches, the share of searches for the business's own name, and top pages. Notes when the export hit Search Console's 1,000-row limit.
+- The fixture gains a fictional Search Console export. Trigger evals cover all five skills with cross-skill checks (75 cases).
+
 ## 2.3.0 (2026-11-30)
 
 - **New skill: `ai-page-optimizer`.** Improves one page (a service page, the homepage, a location or about page) following Google's own guidance for its AI features, not AI tricks. Checks that the page can be indexed and reached by AI search bots, the title and meta description, an opening that says who, what and where, specifics only the business can give, how pricing works, proof, the next step, links and structured data. Gives the top 5 changes, drop-in rewrites, answers to customers' real questions, questions for the owner, and a corrected JSON-LD block using current schema.org types. It can apply the edits in the site's own code after showing them. Google's guidance is in `references/page-rules.md` (checked 2026-11-30).
