@@ -51,3 +51,20 @@ Then ask your agent to audit `http://127.0.0.1:8765/`. A good audit finds every 
 | B12 | 23 reviews against 140 and 96 for the top competitors. | R1 |
 
 Not problems: the phone (555) 010-0100 matches the website footer (H1). The 4.6 rating is not a problem by itself.
+
+## The drain cleaning page (for `ai-page-optimizer`)
+
+Serve the site, then ask `ai-page-optimizer` to review `http://127.0.0.1:8765/services/drain-cleaning/`.
+
+| ID | Problem | Check |
+|---|---|---|
+| Q1 | AI search bots can't reach the page: robots.txt keeps `OAI-SearchBot` out of `/services/`, and the firewall blocks `OAI-SearchBot`, `Claude-SearchBot` and `PerplexityBot`. | F2 |
+| Q2 | The title "Drain cleaning \| Oakline Plumbing" doesn't name the town. | T1 |
+| Q3 | The meta description just repeats the title. | T2 |
+| Q4 | The same filler paragraph repeats 12 times; the real content is two sentences. | S1, S2 |
+| Q5 | Nothing about how pricing works. | S3 |
+| Q6 | No proof on the page: no reviews, and the owner's master plumber license is only on the About page. | P1 |
+| Q7 | The "Book online" link returns 404, and the phone number isn't a tappable link. | N1 |
+| Q8 | No structured data on the page, and the homepage's business block uses a different name ("Oakline Plumbing & Drain Co."). | D1 |
+
+Not problems: the page is indexable with no `noindex` or `nosnippet` (F1), and it's linked from the homepage (L2). `GPTBot` (training) being blocked is the owner's choice.
