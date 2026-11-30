@@ -87,6 +87,16 @@ class TestSkills(unittest.TestCase):
             self.assertLessEqual(len(desc), 1024, f"{d.name}: description over 1024 characters")
             self.assertNotIn("version", fm, f"{d.name}: the pack version lives in the plugin manifests")
 
+    def test_codex_skill_display_name(self):
+        # Without agents/openai.yaml, Codex labels a skill from its folder name ("Ai Visibility Audit").
+        for d in self.skill_dirs():
+            path = d / "agents" / "openai.yaml"
+            self.assertTrue(path.is_file(), f"{d.name}: add agents/openai.yaml with interface.display_name")
+            text = path.read_text(encoding="utf-8")
+            m = re.search(r'^\s+display_name:\s*"([^"]+)"', text, re.M)
+            self.assertIsNotNone(m, f"{d.name}: agents/openai.yaml needs interface.display_name")
+            self.assertTrue(m.group(1)[:1].isupper(), f"{d.name}: display_name should be a title")
+
     def test_referenced_files_exist(self):
         for d in self.skill_dirs():
             text = (d / "SKILL.md").read_text(encoding="utf-8")

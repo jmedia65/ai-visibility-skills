@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.1 (2026-11-30)
+
+- **Codex shows proper skill names:** "AI Visibility Audit" and "AI Bot Access Check" instead of "Ai Visibility Audit". Each skill now has an `agents/openai.yaml` with its display name, a short description and a starter prompt. Claude Code ignores this file.
+
 ## 2.1.0 (2026-11-30)
 
 - **New skill: `ai-bot-access-check`.** A quick check of whether AI crawlers and AI search bots can reach a site: robots.txt, live tests that catch firewall and CDN blocks, and page-level `noindex`/`nosnippet`. It compares the setup with what the owner wants (for example block training, allow search) and writes the fix: the lines to change, a complete proposed robots.txt built from the current one, and firewall steps, including Cloudflare's current settings.
