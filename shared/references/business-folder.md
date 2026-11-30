@@ -63,6 +63,11 @@ Last updated: [YYYY-MM-DD]
 ## Brand voice
 - A few words, or the path to a voice file:
 
+## AI crawler preferences
+- AI training bots (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended): allow / block
+- AI search and user-triggered bots: allow / block
+- Site runs behind (Cloudflare, another CDN or firewall, host):
+
 ## Connected data
 - Search Console:
 - GA4:

@@ -30,24 +30,7 @@ Contents:
 | 1e. Page-level blocks | `pages[].meta_robots`: `noindex`, `nosnippet`, `none`, `max-snippet:0` | the tag or header text |
 | 1f. llms.txt | `llms_txt.present` | informational only, never affects the score |
 
-**How to read it**
-
-- Blocked **training** bots with allowed **search** bots is a deliberate, valid setup. Report it neutrally ("training bots are blocked; search bots are allowed, so AI tools can still cite you"). Do not recommend unblocking training unless the owner says they want it.
-- Blocked **search or user-triggered** bots is a high-impact finding. Quote the rule.
-- **Read the `Pattern` line first.** It sums up the live test and decides how you report it:
-  - `ai_specific_block_likely`: **field insight:** robots.txt says "allow" while the CDN or firewall answers AI bots with 403 or a challenge page, and Googlebot and bingbot get through. The script flags each such bot as `KEY FINDING`. It is often the most valuable finding of the whole audit, because the owner believes they are open. Report it as "likely blocked" (confirmed with a second request tool) and include the confirm steps from `crawlers.md`.
-  - `fake_bot_filter_likely`: Googlebot and bingbot were blocked too. The firewall is probably rejecting anything that claims to be a well-known bot from the wrong address. Normal protection, not evidence against AI bots. One line in the findings, plus the confirm steps as an optional check. Not a top-5 fix on its own.
-  - `client_flagged_only`: the firewall reacted to the test tool (Python), and `curl` got the real page. **Not a finding.** At most one line saying the live test passed on the second try.
-  - `none`: all good.
-- `different` means the bot got a much smaller page. It can be a bot-check page the script did not recognise, or a stripped page. Mention it as "worth checking", not as a block.
-- If the output says `curl` was not found, every block is unconfirmed: say so and lower your confidence.
-- A site-wide `noindex` or `nosnippet` on the homepage is critical: it hides the page from search and AI features.
-- If the browser request itself failed (`baseline_failed`), the site may be blocking all automated requests, or be down. Say so and mark 1d "not checked".
-
-**Fix templates**
-
-- AI-specific firewall block: "In [CDN name, if known], find the setting that blocks AI bots and allow at least `OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot` and `Perplexity-User`. You can keep blocking training bots (`GPTBot`, `ClaudeBot`) if you prefer." Effort: minutes, if the owner or web person has access.
-- robots.txt block: give the exact lines to change and the replacement.
+**How to read it and how to word the fixes:** follow `access-results.md`. It covers training vs search bots, the `Pattern` line, page-level blocks and the fix templates, including firewall steps.
 
 ---
 
