@@ -129,6 +129,20 @@ class LiveCheckTest(unittest.TestCase):
         self.assertIn("GPTBot", text)
 
 
+class InnerPageTest(unittest.TestCase):
+    def test_legal_pages_skipped_when_others_exist(self):
+        html = '<a href="/privacy">Privacy</a><a href="/blog/news">News</a>'
+        self.assertEqual(cac.pick_inner_page("https://oakline.example/", html), "https://oakline.example/blog/news")
+
+    def test_service_page_preferred(self):
+        html = '<a href="/terms">Terms</a><a href="/blog/x">Blog</a><a href="/services/drains/">Drains</a>'
+        self.assertEqual(cac.pick_inner_page("https://oakline.example/", html), "https://oakline.example/services/drains/")
+
+    def test_legal_page_used_as_last_resort(self):
+        html = '<a href="/privacy">Privacy</a>'
+        self.assertEqual(cac.pick_inner_page("https://oakline.example/", html), "https://oakline.example/privacy")
+
+
 class PatternTest(unittest.TestCase):
     def row(self, token, vendor, result):
         return {"token": token, "vendor": vendor, "live": [{"result": result}]}

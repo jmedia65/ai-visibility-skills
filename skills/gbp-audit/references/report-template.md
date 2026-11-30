@@ -84,11 +84,15 @@ Get your review link: on your Business Profile, **Read reviews** → **Get more 
 - **Mixed:** > [draft]
 - **Negative:** > [draft: thank, acknowledge, take it offline, no private details]
 
+## Found on the website along the way
+
+[Optional. Only if the website check turned up problems a customer clicking through from the profile would hit: a broken booking link, placeholder text, an old business name, wrong hours. One line each, with the URL. Leave the section out if there's nothing.]
+
 ## What this audit can't see
 
 - [Owner-only items that weren't sent, with the screen to check: e.g. "Additional categories: Edit profile".]
 - Local results vary by searcher, place and time; the competitor table is one snapshot.
-- Google hasn't published how its AI features use Business Profiles, so this audit sticks to what Google documents about local results.
+- Google says Business Profiles can help a business be visible in its AI responses, but not how, so this audit follows Google's published rules rather than guessing what its AI favors.
 - [Anything marked "not checked", with the reason.]
 - Also worth checking yourself: your Apple Maps and Bing listings should match this profile.
 

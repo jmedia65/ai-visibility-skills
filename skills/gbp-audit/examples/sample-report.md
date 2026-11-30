@@ -143,7 +143,7 @@ Don't mention job details, addresses or anything private in a public reply.
 - Special hours, Questions section and duplicate listings: not in the pasted details, and no browser or search was available in this run.
 - Competitors' review dates and replies.
 - Local results vary by searcher, place and time; the competitor table is one snapshot.
-- Google hasn't published how its AI features use Business Profiles, so this audit sticks to what Google documents about local results.
+- Google says Business Profiles can help a business be visible in its AI responses, but not how, so this audit follows Google's published rules rather than guessing what its AI favors.
 - Also worth checking yourself: your Apple Maps and Bing listings should match this profile (name, category, website, hours).
 
 ## Next audit

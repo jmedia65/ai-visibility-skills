@@ -384,6 +384,8 @@ class _LinkParser(HTMLParser):
 
 SKIP_EXT = re.compile(r"\.(jpg|jpeg|png|gif|svg|webp|pdf|zip|mp4|mp3|css|js|ico|xml)$", re.I)
 PREFER = re.compile(r"service|practice|what-we-do|treatment|about|team|contact", re.I)
+# Pages that say little about the business: only tested when nothing else is linked.
+AVOID = re.compile(r"privacy|terms|cookie|legal|disclaimer|disclosure|accessibility|sitemap|login|account|cart", re.I)
 
 
 def pick_inner_page(home_url, html):
@@ -406,8 +408,9 @@ def pick_inner_page(home_url, html):
             continue
         if absolute not in candidates:
             candidates.append(absolute)
-    preferred = [c for c in candidates if PREFER.search(c)]
-    return (preferred or candidates or [None])[0]
+    useful = [c for c in candidates if not AVOID.search(urllib.parse.urlparse(c).path)]
+    preferred = [c for c in useful if PREFER.search(c)]
+    return (preferred or useful or candidates or [None])[0]
 
 
 # ---------------------------------------------------------------- main audit

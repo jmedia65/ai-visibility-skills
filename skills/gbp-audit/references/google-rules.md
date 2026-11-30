@@ -17,7 +17,12 @@ Source: https://support.google.com/business/answer/7091
 Source: https://support.google.com/business/answer/6088158
 
 - Google says data from reviews "may be used to highlight certain aspects of your business through Place Topics or review snippets" on Maps. Reviews that mention specific services give those features something to show.
-- Google has **not** published how its AI features (AI Overviews, AI Mode, Gemini) use Business Profile data. Don't claim that a profile change improves AI answers. Say what Google documents: complete, accurate profiles and reviews are what its local results use.
+## What Google says about Business Profiles and AI
+
+Source: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+
+- Google's guide to its generative AI features says Business Profiles "can help your products and services to be visible in both AI responses and other Google Search results".
+- Google doesn't say **how** its AI features use profile data, or which fields matter. So never promise that a specific change will put the business in AI answers. Say what Google documents: a complete, accurate profile helps the business show up in Google's AI responses and local results, and the checks in this audit follow Google's published rules.
 
 ## Name
 
