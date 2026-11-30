@@ -1,8 +1,8 @@
 ---
 name: gbp-audit
-description: Audit a business's Google Business Profile (its Google Maps listing) and fix what holds it back in local search. Checks guideline risks such as keywords in the name, the primary category, hours, phone and website link against the website, the description, services, photos, posts, and reviews (count, recency, owner replies) compared with the top local competitors. Works from the profile link, a few screenshots or pasted details, with no paid tools, API keys or logins. Gives an essentials checklist, the five next fixes and ready-to-paste drafts: description, categories, services, posts, a review request and reply templates. Use when someone asks to audit, optimize or fix a Google Business Profile or Google Maps listing, asks why they don't show up on Google Maps or in the local map results, or wants to compare their profile and reviews with local competitors. Not for a full AI visibility audit of the website (use ai-visibility-audit) or a crawler access check (use ai-bot-access-check).
+description: "Audit a business's Google Business Profile (its Google Maps listing) and fix what holds it back in local search. Checks guideline risks such as keywords in the name, the primary category, hours, phone and website link against the website, the description, services, photos, posts, and reviews (count, recency, owner replies) compared with the top local competitors. Works from the profile link, a few screenshots or pasted details, with no paid tools, API keys or logins. Gives an essentials checklist, the five next fixes and ready-to-paste drafts: description, categories, services, posts, a review request and reply templates. Use when someone asks to audit, optimize or fix a Google Business Profile or Google Maps listing, asks why they don't show up on Google Maps or in the local map results, or wants to compare their profile and reviews with local competitors. Not for a full AI visibility audit of the website (use ai-visibility-audit) or a crawler access check (use ai-bot-access-check)."
 license: MIT
-compatibility: Works with screenshots or pasted details alone. A browser tool lets it read the profile link and the local results itself; web search helps find duplicates. The bundled site scan needs Python 3.9+ (standard library only).
+compatibility: "Works with screenshots or pasted details alone. A browser tool lets it read the profile link and the local results itself; web search helps find duplicates. The bundled site scan needs Python 3.9+ (standard library only)."
 metadata:
   author: Max Braglia
   homepage: https://maxbraglia.com
@@ -47,7 +47,7 @@ You need the business name and town (or the profile link) and the website. Take 
 
 > To audit the Google Business Profile, send whatever is easiest. Screenshots are fine, and you don't need to log in to anything:
 >
-> 1. **The profile link.** Search the business name on Google, click **Share** on the business panel and paste the link (it starts with `share.google/`). [Only if you have a browser tool. Otherwise ask for screenshot A instead.]
+> 1. **The profile link.** Search the business name on Google, click **Share** on the business panel and paste the link (it starts with `share.google/`). A Google Maps link (`maps.app.goo.gl/...`) works too. [Only if you have a browser tool. Otherwise ask for screenshot A instead.]
 > 2. **Screenshots anyone can take:**
 >    - **A.** The business panel as customers see it: search the business name on Google.
 >    - **B.** Its reviews sorted by **Newest**, so the dates and your replies show.

@@ -28,8 +28,31 @@ def frontmatter(path):
     for line in m.group(1).splitlines():
         if line and not line.startswith(" ") and ":" in line:
             key, value = line.split(":", 1)
-            fields[key.strip()] = value.strip()
+            value = value.strip()
+            if value.startswith('"'):
+                value = json.loads(value)  # YAML double-quoted strings use the same escapes here
+            fields[key.strip()] = value
     return fields
+
+
+def unsafe_plain_values(path):
+    """Top-level frontmatter values that strict YAML parsers (GitHub, many installers) reject.
+
+    An unquoted value must not contain ': ' or ' #', and must not start with a YAML
+    special character. Quote such values with double quotes."""
+    text = path.read_text(encoding="utf-8")
+    block = re.match(r"---\n(.*?)\n---\n", text, re.S).group(1)
+    bad = []
+    for line in block.splitlines():
+        m = re.match(r"^([A-Za-z_][\w-]*):\s+(.+)$", line)
+        if not m:
+            continue
+        value = m.group(2)
+        if value.startswith(('"', "'")):
+            continue
+        if ": " in value or " #" in value or value[0] in "[]{}&*!|>%@`,":
+            bad.append(m.group(1))
+    return bad
 
 
 class TestManifests(unittest.TestCase):
@@ -86,6 +109,11 @@ class TestSkills(unittest.TestCase):
             self.assertTrue(desc, f"{d.name}: description missing")
             self.assertLessEqual(len(desc), 1024, f"{d.name}: description over 1024 characters")
             self.assertNotIn("version", fm, f"{d.name}: the pack version lives in the plugin manifests")
+
+    def test_frontmatter_is_strict_yaml(self):
+        for d in self.skill_dirs():
+            self.assertEqual(unsafe_plain_values(d / "SKILL.md"), [],
+                             f"{d.name}: quote these frontmatter values with double quotes")
 
     def test_codex_skill_display_name(self):
         # Without agents/openai.yaml, Codex labels a skill from its folder name ("Ai Visibility Audit").

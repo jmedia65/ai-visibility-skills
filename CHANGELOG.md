@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.1 (2026-11-30)
+
+- **Fix: two skills could fail to load in strict tools.** The descriptions of `ai-bot-access-check` and `gbp-audit` contained a colon that strict YAML readers (GitHub's preview, and possibly Codex and other installers) reject. All skill descriptions are now quoted, and a test blocks unquoted colons from coming back.
+- **README:** says exactly which profile link `gbp-audit` needs (the **Share** link, starting with `share.google/`) and how to get it.
+
 ## 2.2.0 (2026-11-30)
 
 - **New skill: `gbp-audit`.** Audits a Google Business Profile against Google's own published rules and the top local competitors. Works from the profile link, a few screenshots or pasted details: no paid tools, API keys or logins. Gives "X of Y essentials in place", the top 5 fixes (suspension risks such as keywords in the business name first), a competitor table, and ready-to-paste drafts: description (750 characters at most), categories, services, post ideas, a review request and reply templates. Every rule links to Google's help pages (checked 2026-11-30).

@@ -199,7 +199,7 @@ The Google Business Profile is what people see when they search for a business o
 
 **No paid tools, no API keys, no logins.** Send whatever is easiest:
 
-- the profile link (if your agent has a browser), or
+- the profile's **Share** link, if your agent has a browser (the Claude desktop app does). Search the business name on Google, click **Share** on the business panel and copy the link: it starts with `share.google/`. A Google Maps link (`maps.app.goo.gl/...`) works too. Or
 - a few screenshots anyone can take: the business panel on Google, its reviews sorted by Newest, and Google's results for "[main service] in [town]", or
 - the details pasted as text.
 
