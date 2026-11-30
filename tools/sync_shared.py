@@ -22,11 +22,11 @@ SKILLS = ROOT / "skills"
 
 # Shared file (relative to shared/) -> skills that get a copy at the same relative path.
 USES = {
-    "scripts/check_ai_access.py": ["ai-visibility-audit", "ai-bot-access-check", "gbp-audit", "ai-page-optimizer"],
-    "scripts/scan_site.py": ["ai-visibility-audit", "gbp-audit", "ai-page-optimizer"],
+    "scripts/check_ai_access.py": ["ai-visibility-audit", "ai-bot-access-check", "gbp-audit", "ai-page-optimizer", "ai-content-plan"],
+    "scripts/scan_site.py": ["ai-visibility-audit", "gbp-audit", "ai-page-optimizer", "ai-content-plan"],
     "references/crawlers.md": ["ai-visibility-audit", "ai-bot-access-check", "ai-page-optimizer"],
     "references/access-results.md": ["ai-visibility-audit", "ai-bot-access-check", "ai-page-optimizer"],
-    "references/business-folder.md": ["ai-visibility-audit", "ai-bot-access-check", "gbp-audit", "ai-page-optimizer"],
+    "references/business-folder.md": ["ai-visibility-audit", "ai-bot-access-check", "gbp-audit", "ai-page-optimizer", "ai-content-plan"],
 }
 
 

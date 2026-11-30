@@ -68,3 +68,18 @@ Serve the site, then ask `ai-page-optimizer` to review `http://127.0.0.1:8765/se
 | Q8 | No structured data on the page, and the homepage's business block uses a different name ("Oakline Plumbing & Drain Co."). | D1 |
 
 Not problems: the page is indexable with no `noindex` or `nosnippet` (F1), and it's linked from the homepage (L2). `GPTBot` (training) being blocked is the owner's choice.
+
+## Content plan (for `ai-content-plan`)
+
+`search-console/` is a fictional Search Console CSV export (last 3 months). Serve the site, then ask `ai-content-plan` to plan the next 90 days for `http://127.0.0.1:8765/`, with the export and these customer questions: how fast can you come, do you charge to come out, can you fix a drain that keeps clogging, do you do sewer lines, what does a new water heater cost, do you install tankless water heaters.
+
+| ID | The plan should | Evidence |
+|---|---|---|
+| K1 | Add a water heater repair and replacement page (a main service with no page). | 418 impressions at position 18.3 for "water heater repair riverside"; a customer question; listed on the homepage only as a bullet |
+| K2 | Update the drain cleaning page first (it already ranks), answering cost and "keeps clogging". | "drain cleaning riverside" at 6.8; "how much does drain cleaning cost" at 14.2; "why does my drain keep clogging" at 9.4; customer questions |
+| K3 | Answer how pricing works, with facts the owner must supply, never invented prices. | price searches and customer questions |
+| K4 | Add a leak detection page or section. | listed service with no page; 163 impressions at 22.5 |
+| K5 | Ask the owner about tankless installation before planning it. | 141 impressions at 31.0 and a customer question, but the site doesn't list it |
+| K6 | Size the plan to capacity (2 a month if not given) and put updates first. | |
+
+Not recommended, and the plan should say so: near-identical pages for Maple Grove and Lakeside (doorway pages; ask the owner whether they serve those towns), garbage disposal repair (not a listed service: ask, don't plan), chasing "plumber near me" with a page of its own.
