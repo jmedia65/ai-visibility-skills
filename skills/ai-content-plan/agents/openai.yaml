@@ -1,4 +1,4 @@
 interface:
   display_name: "AI Content Plan"
   short_description: "Plan what to publish next from customer questions and Search Console"
-  default_prompt: "Plan what we should publish next for https://example.com"
+  default_prompt: "Plan what my business should publish next"

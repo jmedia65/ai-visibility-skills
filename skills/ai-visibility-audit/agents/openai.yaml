@@ -1,4 +1,4 @@
 interface:
   display_name: "AI Visibility Audit"
   short_description: "Audit a business's AI search visibility and get the five next fixes"
-  default_prompt: "Audit https://example.com for AI visibility"
+  default_prompt: "Audit my website for AI visibility"

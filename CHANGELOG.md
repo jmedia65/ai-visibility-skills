@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.4.1 (2026-11-30)
+
+- **Generic usage examples.** The README's example requests now use placeholders (`[business type]`, `[location]`, `[business name]`, `[service]`) so they fit any kind of business. The sample reports keep their fictional plumber.
+- **Codex starter prompts** no longer contain a sample website or business, so each skill asks for your own instead of checking the example.
+
 ## 2.4.0 (2026-11-30)
 
 All five planned skills are now in the pack.

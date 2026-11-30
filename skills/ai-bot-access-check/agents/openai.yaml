@@ -1,4 +1,4 @@
 interface:
   display_name: "AI Bot Access Check"
   short_description: "Check whether AI crawlers can reach a site, and fix what blocks them"
-  default_prompt: "Can ChatGPT, Claude and Perplexity reach https://example.com?"
+  default_prompt: "Check whether ChatGPT, Claude and Perplexity can reach my website"

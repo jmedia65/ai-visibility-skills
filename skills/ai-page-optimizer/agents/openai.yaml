@@ -1,4 +1,4 @@
 interface:
   display_name: "AI Page Optimizer"
   short_description: "Improve one page so Google, AI search and customers pick it"
-  default_prompt: "Optimize https://example.com/services/drain-cleaning/ for AI search"
+  default_prompt: "Optimize one of my service pages for AI search"

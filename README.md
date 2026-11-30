@@ -44,10 +44,10 @@ claude plugin install ai-visibility-skills@ai-visibility-skills
 
 **2. Open Claude Code in a folder.** In the Claude desktop app, start a new session in the Code tab and choose a folder. Or, in a terminal, go to a folder and type `claude`. A dedicated folder such as `ai-visibility` works best: each business you check gets its own subfolder there.
 
-**3. Ask in plain words:**
+**3. Ask in plain words** (replace the parts in [brackets] with your details):
 
 ```
-Audit https://example.com for a plumbing business in Riverside
+Audit https://example.com for a [business type] in [location]
 ```
 
 The skill scans the site, then asks a few quick questions. Have the Google Business Profile link ready: search the business name on Google, click **Share** on its business panel, and copy the link (it starts with `share.google/`).
@@ -57,7 +57,7 @@ The skill scans the site, then asks a few quick questions. Have the Google Busin
 More things to ask:
 
 ```
-Why doesn't ChatGPT recommend us? Our site is https://example.com, we're a family dental practice in Oak Park
+Why doesn't ChatGPT recommend us? Our site is https://example.com, we're a [business type] in [location]
 ```
 
 ```
@@ -208,7 +208,7 @@ The Google Business Profile is what people see when they search for a business o
 If you manage the profile, two more screenshots unlock the rest: **Edit profile** (categories and description) and **Performance** (the searches people used to find you). Ask:
 
 ```
-Audit the Google Business Profile for Oakline Plumbing in Riverside
+Audit the Google Business Profile for [business name] in [location]
 ```
 
 ```
@@ -231,11 +231,11 @@ Pick one page, usually the main service page, and make it the clearest, most spe
 **Google's advice, not AI tricks.** Google says there's no special way to write for its AI features: no chopping pages into chunks, no AI-only files, no special markup. What works is a helpful page built on what only this business knows. That's what this skill does, using the business's own facts. Ask:
 
 ```
-Optimize https://example.com/services/drain-cleaning/ for AI search
+Optimize https://example.com/[service]/ for AI search
 ```
 
 ```
-Why isn't our water heater page showing up in ChatGPT or Google? https://example.com/water-heaters/
+Why isn't our [service] page showing up in ChatGPT or Google? https://example.com/[service]/
 ```
 
 It reads the page, checks that search engines and AI search bots can reach it, and asks you one thing that matters most: **the questions customers actually ask** about the service. You get:

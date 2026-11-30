@@ -1,4 +1,4 @@
 interface:
   display_name: "Google Business Profile Audit"
   short_description: "Audit a Google Business Profile and get fixes plus ready-to-paste drafts"
-  default_prompt: "Audit the Google Business Profile for Oakline Plumbing in Riverside"
+  default_prompt: "Audit my Google Business Profile"
