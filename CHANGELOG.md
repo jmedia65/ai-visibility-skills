@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.0 (2026-11-30)
+
+- **New skill: `ai-bot-access-check`.** A quick check of whether AI crawlers and AI search bots can reach a site: robots.txt, live tests that catch firewall and CDN blocks, and page-level `noindex`/`nosnippet`. It compares the setup with what the owner wants (for example block training, allow search) and writes the fix: the lines to change, a complete proposed robots.txt built from the current one, and firewall steps, including Cloudflare's current settings.
+- **Shared reading guide.** How to read the crawler test and word the fixes now lives in `shared/references/access-results.md`, used by both the audit and the new skill. It adds Cloudflare's current setting names (checked 2026-11-30).
+- **Profiles remember AI crawler preferences:** whether the owner allows AI training bots, and which CDN or firewall the site runs behind.
+- **Codex shows the pack as "AI Visibility Skills"** with an icon and description.
+- The audit's description now sends crawler-only questions to `ai-bot-access-check`. Trigger evals check both skills stay in their lanes.
+
 ## 2.0.0 (2026-11-30)
 
 The repository becomes **AI Visibility Skills**, a pack of skills. It was `ai-visibility-audit`. The old GitHub address redirects here.

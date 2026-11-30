@@ -11,8 +11,8 @@ Built for the marketers, agencies, freelancers and consultants who look after de
 | Skill | What it does | Status |
 |---|---|---|
 | [`ai-visibility-audit`](skills/ai-visibility-audit/SKILL.md) | Full audit of a business's AI visibility, with the five next fixes ranked by impact and effort | Available |
-| `ai-bot-access-check` | Can ChatGPT, Claude, Perplexity and Google reach the site? Finds robots.txt and firewall blocks and gives a ready-to-paste fix. The agent version of the free [AI Bot Analyzer](https://ai-bot-analyzer.maxtermedia.com/?ref=ai-visibility-skills) | Coming next |
-| `gbp-audit` | Google Business Profile gaps compared with the top local competitors, with a drafted description, categories and review plan | Coming |
+| [`ai-bot-access-check`](skills/ai-bot-access-check/SKILL.md) | Can ChatGPT, Claude, Perplexity and Google reach the site? Finds robots.txt and firewall blocks and gives a ready-to-paste fix. The agent version of the free [AI Bot Analyzer](https://ai-bot-analyzer.maxtermedia.com/?ref=ai-visibility-skills) | Available |
+| `gbp-audit` | Google Business Profile gaps compared with the top local competitors, with a drafted description, categories and review plan | Coming next |
 | `ai-page-optimizer` | Reworks one page so AI tools can understand, quote and recommend it, including corrected structured data | Coming |
 | `ai-content-plan` | What to write next, based on the business's own site, customer questions and Search Console | Coming |
 
@@ -170,6 +170,26 @@ None are required. If your agent has these connected, the audit uses them:
 - **Web search:** enables the automatic AI answer approximation, review lookups and the copied-content check. Without it, those checks are marked "not checked".
 - **A real browser** (a browser pane or extension your agent can use): lets the audit read the Business Profile link and look at a few real Google AI Overviews.
 - **Google Search Console, GA4 or an SEO data tool:** supports findings with real data, such as how many searches are for the business's name. The skill asks before using anything that costs credits.
+
+## AI Bot Access Check
+
+The quick, focused check: can AI tools actually reach the site, and is that what the owner wants? Ask:
+
+```
+Can ChatGPT, Claude and Perplexity reach https://example.com?
+```
+
+```
+We want to stay out of AI training but be found in AI search. Is https://example.com set up right?
+```
+
+It reads robots.txt for 13 AI and search crawlers, requests the site as each one to catch firewalls and CDNs (like Cloudflare) that silently turn AI bots away, and checks pages for `noindex` and `nosnippet`. You get:
+
+- a verdict for every bot, grouped by job: **training** (content used to train AI models), **search** (how AI tools find and cite the site) and **user-triggered** (fetching a page when someone asks about it),
+- whether that matches what the owner wants. Blocking training while allowing search is a valid choice, and the skill keeps it,
+- the exact fix: the lines to change, a complete proposed robots.txt built from the current one, and step-by-step firewall settings (Cloudflare's are included), with how to confirm the change in the security log.
+
+The same limit as the audit applies: requests come from your computer, not the AI companies' servers, so a confirmed block is strong evidence, not proof. Here's a [sample report](skills/ai-bot-access-check/examples/sample-report.md) for a fictional plumber.
 
 ## Requirements
 

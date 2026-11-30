@@ -53,6 +53,17 @@ class TestManifests(unittest.TestCase):
         self.assertIsNotNone(first, "CHANGELOG.md needs a '## x.y.z' heading")
         self.assertEqual(first.group(1), version, "latest CHANGELOG entry must match the plugin version")
 
+    def test_codex_interface(self):
+        ui = load(".codex-plugin/plugin.json")["interface"]
+        for field in ("displayName", "shortDescription", "longDescription", "developerName", "category",
+                      "capabilities", "composerIcon", "logo"):
+            self.assertIn(field, ui)
+        self.assertLessEqual(len(ui["displayName"]), 30)
+        self.assertLessEqual(len(ui["shortDescription"]), 30)
+        for field in ("composerIcon", "logo"):
+            self.assertTrue(ui[field].startswith("./"))
+            self.assertTrue((ROOT / ui[field]).is_file(), ui[field])
+
     def test_codex_policy(self):
         for p in load(".agents/plugins/marketplace.json")["plugins"]:
             self.assertIn(p["policy"]["installation"], {"AVAILABLE", "INSTALLED_BY_DEFAULT", "NOT_AVAILABLE"})
