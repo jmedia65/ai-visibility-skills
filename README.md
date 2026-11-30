@@ -10,13 +10,13 @@ Built for the marketers, agencies, freelancers and consultants who look after de
 
 ## The skills
 
-| Skill | What it does | Status |
+| Skill | What it does | Usage |
 |---|---|---|
-| [`ai-visibility-audit`](skills/ai-visibility-audit/SKILL.md) | Full audit of a business's AI visibility, with the five next fixes ranked by impact and effort | Available |
-| [`ai-bot-access-check`](skills/ai-bot-access-check/SKILL.md) | Can ChatGPT, Claude, Perplexity and Google reach the site? Finds robots.txt and firewall blocks and gives a ready-to-paste fix. The agent version of the free [AI Bot Analyzer](https://ai-bot-analyzer.maxtermedia.com/?ref=ai-visibility-skills) | Available |
-| [`gbp-audit`](skills/gbp-audit/SKILL.md) | Google Business Profile audit against Google's own rules and the top local competitors, from a link or a few screenshots, with ready-to-paste drafts: description, categories, services, posts, review request and replies | Available |
-| [`ai-page-optimizer`](skills/ai-page-optimizer/SKILL.md) | Improves one page so Google, AI search and customers pick it, following Google's own guidance: drop-in rewrites, answers to real customer questions and corrected structured data | Available |
-| [`ai-content-plan`](skills/ai-content-plan/SKILL.md) | What to publish or improve next, from customers' real questions, Search Console and the pages you already have: a 90-day plan with a brief per piece | Available |
+| [`ai-visibility-audit`](skills/ai-visibility-audit/SKILL.md) | Full audit of a business's AI visibility, with the five next fixes ranked by impact and effort | [How to use](#ai-visibility-audit) |
+| [`ai-bot-access-check`](skills/ai-bot-access-check/SKILL.md) | Can ChatGPT, Claude, Perplexity and Google reach the site? Finds robots.txt and firewall blocks and gives a ready-to-paste fix. The agent version of the free [AI Bot Analyzer](https://ai-bot-analyzer.maxtermedia.com/?ref=ai-visibility-skills) | [How to use](#ai-bot-access-check) |
+| [`gbp-audit`](skills/gbp-audit/SKILL.md) | Google Business Profile audit against Google's own rules and the top local competitors, from a link or a few screenshots, with ready-to-paste drafts: description, categories, services, posts, review request and replies | [How to use](#google-business-profile-audit) |
+| [`ai-page-optimizer`](skills/ai-page-optimizer/SKILL.md) | Improves one page so Google, AI search and customers pick it, following Google's own guidance: drop-in rewrites, answers to real customer questions and corrected structured data | [How to use](#ai-page-optimizer) |
+| [`ai-content-plan`](skills/ai-content-plan/SKILL.md) | What to publish or improve next, from customers' real questions, Search Console and the pages you already have: a 90-day plan with a brief per piece | [How to use](#ai-content-plan) |
 
 ⭐ **Star the repo** if it's useful. To hear when a new skill ships, click **Watch → Custom → Releases**.
 
@@ -104,7 +104,7 @@ claude plugin uninstall ai-visibility-skills@ai-visibility-skills
 
 In Codex, `codex plugin marketplace upgrade` fetches the latest version.
 
-## One folder per business
+### One folder per business
 
 The skills keep each business's facts and history together, so you can look after many businesses from one place:
 
@@ -122,9 +122,13 @@ ai-visibility/
 
 The first skill you run asks a few questions and saves the confirmed answers in `profile.md`. The next skill reads it first and only asks for what's missing. Re-audits find the earlier report on their own. The folders stay on your computer; don't commit client folders to a public repository.
 
-## AI Visibility Audit
+## How to use each skill
 
-### What you get
+Each skill works on its own, and they all share the business folder, so what one skill learns, the next one reuses. Here's what to ask each one and what you get back.
+
+### AI Visibility Audit
+
+#### What you get
 
 A report saved in the business's `runs/` folder, plus a short summary in chat. Here's an excerpt from the [full sample report](skills/ai-visibility-audit/examples/sample-report.md) for a fictional plumber:
 
@@ -144,7 +148,7 @@ A report saved in the business's `runs/` folder, plus a short summary in chat. H
 
 Every report has: a 3-sentence summary, the top 5 fixes, a scorecard, findings by area with evidence (URLs, quotes, status codes), the AI answer test, what wasn't checked and why, and a re-audit suggestion.
 
-### What it checks
+#### What it checks
 
 | Area | What it looks at |
 |---|---|
@@ -158,7 +162,7 @@ Every report has: a 3-sentence summary, the top 5 fixes, a scorecard, findings b
 
 Each area gets a 0-5 rating. The overall score out of 100 counts only the areas that could be checked, and is capped at 59 if AI tools didn't recommend the business for any prompt (a well-built site that never gets recommended isn't doing well at AI visibility). It's meant as a trend line between audits, not a grade. Details: [scoring.md](skills/ai-visibility-audit/references/scoring.md).
 
-### Honest limits
+#### Honest limits
 
 - **The automatic AI answer test is an approximation.** It shows which pages web search surfaces, the sources AI tools are likely to draw from, not what ChatGPT actually answers. The report labels it everywhere and gives you the prompts to run the real test yourself.
 - **The crawler test runs from your computer,** not from the AI companies' own servers. Firewalls sometimes react to the test itself, so every block is re-tested with a second tool and read as a pattern across all bots before it's reported. A confirmed block is strong evidence, not proof, and the report tells you how to confirm it in your firewall settings.
@@ -167,7 +171,7 @@ Each area gets a 0-5 rating. The overall score out of 100 counts only the areas 
 - **Nothing is guessed.** Anything the audit couldn't see is listed under "What wasn't checked".
 - It is not a rank tracker, a technical SEO crawler or a content writer. It doesn't promise rankings, citations or traffic, and it isn't legal or professional advice.
 
-### Optional connections
+#### Optional connections
 
 None are required. If your agent has these connected, the audit uses them:
 
@@ -175,7 +179,7 @@ None are required. If your agent has these connected, the audit uses them:
 - **A real browser** (a browser pane or extension your agent can use): lets the audit read the Business Profile link and look at a few real Google AI Overviews.
 - **Google Search Console, GA4 or an SEO data tool:** supports findings with real data, such as how many searches are for the business's name. The skill asks before using anything that costs credits.
 
-## AI Bot Access Check
+### AI Bot Access Check
 
 The quick, focused check: can AI tools actually reach the site, and is that what the owner wants? Ask:
 
@@ -195,7 +199,7 @@ It reads robots.txt for 13 AI and search crawlers, requests the site as each one
 
 The same limit as the audit applies: requests come from your computer, not the AI companies' servers, so a confirmed block is strong evidence, not proof. Here's a [sample report](skills/ai-bot-access-check/examples/sample-report.md) for a fictional plumber.
 
-## Google Business Profile Audit
+### Google Business Profile Audit
 
 The Google Business Profile is what people see when they search for a business on Google or Maps, and most small businesses leave easy wins on it. This skill checks it against Google's own published rules and against the businesses that show up above it.
 
@@ -224,7 +228,7 @@ You get:
 
 Every rule it applies links to Google's own help pages ([google-rules.md](skills/gbp-audit/references/google-rules.md)), and anything it couldn't see is marked "needs the owner", never guessed. Google says Business Profiles can help a business show up in its AI responses, but not exactly how, so the skill follows Google's published rules instead of guessing. Here's a [sample report](skills/gbp-audit/examples/sample-report.md) for a fictional plumber.
 
-## AI Page Optimizer
+### AI Page Optimizer
 
 Pick one page, usually the main service page, and make it the clearest, most specific answer for the customers it's meant for.
 
@@ -248,7 +252,7 @@ It reads the page, checks that search engines and AI search bots can reach it, a
 
 Run it inside the website's own code and it can make the edits for you, after showing you the changes. Here's a [sample report](skills/ai-page-optimizer/examples/sample-report.md) for a fictional plumber.
 
-## AI Content Plan
+### AI Content Plan
 
 What should the business publish or improve next? Not a generic topic list: a short, realistic plan built from its own evidence. Ask:
 
