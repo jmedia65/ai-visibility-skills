@@ -66,7 +66,7 @@ Writing rules:
 
 ## Check again
 
-After the changes, ask: "Re-check AI bot access for [URL] and compare with [this report's filename]". For a second opinion from a server instead of this computer, try the free [AI Bot Analyzer](https://ai-bot-analyzer.maxtermedia.com/?ref=ai-visibility-skills). It tests the main OpenAI, Anthropic and Perplexity bots.
+After the changes, ask: "Re-check AI bot access for [URL] and compare with [this report's filename]". For a second opinion from a server instead of this computer, try the free [AI Bot Analyzer](https://ai-bot-analyzer.maxtermedia.com/?ref=ai-visibility-skills). It tests the same 13 bots as this check, sorted by job.
 ```
 
 ## Change since last check

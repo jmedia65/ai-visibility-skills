@@ -14,7 +14,7 @@ How to turn `scripts/check_ai_access.py` output into findings and fixes. Backgro
 - `different` means the bot got a much smaller page. It can be a bot-check page the script did not recognise, or a stripped page. Mention it as "worth checking", not as a block.
 - If the output says `curl` was not found, every block is unconfirmed: say so and lower your confidence.
 - A site-wide `noindex` or `nosnippet` on the homepage is critical: it hides the page from search and AI features.
-- If the browser request itself failed (`baseline_failed`), the site may be blocking all automated requests, or be down. Say so and mark the live test "not checked".
+- `baseline_failed`: the normal browser request itself failed, so nothing can be compared with it. Each bot still has its own result: bots that got the real page count as allowed, while a block or challenge is "not comparable" and is never reported as an AI block. robots.txt results still count, so a robots.txt block on a bot is still reported. Say the site may reject automated requests, be down or have a server error, and suggest re-running later, or a second opinion from the AI Bot Analyzer, which tests from a server.
 - A robots.txt that is unreachable or returns a server error (5xx) may be read by crawlers as "block everything" (see `crawlers.md`). Report it as high impact even when the pages load.
 - `llms.txt` is informational only. Never present a missing `llms.txt` as a problem or a fix.
 

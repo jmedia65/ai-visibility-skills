@@ -206,3 +206,112 @@ class RobotsParserTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ---------------------------------------------------------------- browser version and failed baselines
+
+class OldChromeFirewall(http.server.BaseHTTPRequestHandler):
+    """A fictional firewall that rejects anything looking like an outdated Chrome browser.
+
+    Mirrors a real case: plain Chrome/131 got "error code: 520" while current Chrome got the page.
+    """
+
+    def log_message(self, *args):
+        pass
+
+    def do_GET(self):
+        import re
+        ua = self.headers.get("User-Agent", "")
+        m = re.search(r"Chrome/(\d+)", ua)
+        if self.path == "/robots.txt":
+            body, status = "User-agent: *\nAllow: /\n", 200
+        elif m and int(m.group(1)) < 150 and "compatible" not in ua:
+            body, status = "error code: 520", 520
+        else:
+            body, status = HOME, 200
+        data = body.encode()
+        self.send_response(status)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+
+class BrokenBrowserBaseline(http.server.BaseHTTPRequestHandler):
+    """A fictional site whose normal-browser request fails while bots get through, except GPTBot."""
+
+    def log_message(self, *args):
+        pass
+
+    def do_GET(self):
+        ua = self.headers.get("User-Agent", "")
+        if self.path == "/robots.txt":
+            body, status = "User-agent: *\nAllow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n", 200
+        elif ua == cac.BROWSER_UA:
+            body, status = "error code: 520", 520
+        elif "GPTBot" in ua:
+            body, status = "<html><title>403 Forbidden</title>denied</html>", 403
+        else:
+            body, status = HOME, 200
+        data = body.encode()
+        self.send_response(status)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+
+def _run_against(handler):
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        return cac.run(f"http://127.0.0.1:{server.server_address[1]}/", timeout=5, delay=0)
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+class ChromeVersionTest(unittest.TestCase):
+    def test_browser_and_search_bots_use_current_chrome(self):
+        import re
+        strings = [cac.BROWSER_UA] + [b["ua"] for b in cac.BOTS if b["token"] in ("Googlebot", "bingbot")]
+        for ua in strings:
+            self.assertEqual(re.findall(r"Chrome/([\d.]+)", ua), [cac.CHROME_VERSION], ua)
+
+    def test_oai_searchbot_keeps_openais_published_string(self):
+        ua = next(b["ua"] for b in cac.BOTS if b["token"] == "OAI-SearchBot")
+        self.assertTrue(ua.endswith("compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot"))
+
+    def test_firewall_rejecting_old_chrome_doesnt_break_the_check(self):
+        r = _run_against(OldChromeFirewall)
+        self.assertEqual(r["pages"][0]["browser_status"], 200)
+        self.assertEqual(r["pattern"]["code"], "none")
+        for b in r["bots"]:
+            for live in b["live"]:
+                self.assertEqual(live["result"], "ok", b["token"])
+
+
+class FailedBaselineTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.r = _run_against(BrokenBrowserBaseline)
+        cls.bots = {b["token"]: b for b in cls.r["bots"]}
+
+    def test_pattern_is_baseline_failed(self):
+        self.assertEqual(self.r["pattern"]["code"], "baseline_failed")
+
+    def test_bots_keep_their_own_results(self):
+        self.assertEqual(self.bots["Googlebot"]["live"][0]["result"], "ok")
+        self.assertEqual(self.bots["OAI-SearchBot"]["live"][0]["result"], "ok")
+        self.assertEqual(self.bots["GPTBot"]["live"][0]["result"], "blocked")
+
+    def test_blocks_are_never_key_findings(self):
+        self.assertFalse(any(b["key_finding"] for b in self.r["bots"]))
+
+    def test_robots_block_still_reported(self):
+        self.assertFalse(self.bots["ClaudeBot"]["robots"][0]["allowed"])
+
+    def test_summary_marks_blocks_not_comparable(self):
+        out = cac.summarize(self.r)
+        self.assertIn("not comparable", out)
+        self.assertIn("Pattern: baseline_failed", out)

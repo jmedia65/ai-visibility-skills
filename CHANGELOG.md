@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.2 (2026-11-30)
+
+- **Fix: false results on sites that reject outdated browsers.** The crawler check sent a two-year-old Chrome version (131) in its normal-browser request and in its Googlebot and bingbot strings. Some firewalls reject an outdated Chrome as a fake browser, so on those sites the browser comparison failed and every live result was lost. The script now uses the current stable Chrome (`CHROME_VERSION`, 159), which Google says its crawler tracks. OAI-SearchBot keeps the exact string OpenAI publishes. A test checks the versions match, and another reproduces a firewall that rejects old Chrome.
+- **A failed browser request no longer hides every result.** Each bot keeps its own result. The summary reports `baseline_failed` first, bots that got the real page count as allowed, blocks are marked "not comparable" and never reported as AI blocks, and robots.txt results still count.
+- **The AI Bot Analyzer** web tool now tests the same 13 bots as the skill, sorted by job. The bot access check's report says so.
+
 ## 2.4.1 (2026-11-30)
 
 - **Generic usage examples.** The README's example requests now use placeholders (`[business type]`, `[location]`, `[business name]`, `[service]`) so they fit any kind of business. The sample reports keep their fictional plumber.

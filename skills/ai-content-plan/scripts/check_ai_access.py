@@ -51,9 +51,16 @@ from html.parser import HTMLParser
 
 VERIFIED_ON = "2026-11-27"  # date the bot list below was checked against vendor docs
 
+# Current stable Chrome, used by the normal-browser request and by the bots whose
+# vendors say their Chrome version tracks the latest release (Googlebot, bingbot).
+# Update it whenever the bot list is re-checked: some firewalls reject an outdated
+# Chrome as a fake browser, which would make the whole live test fail. Source:
+# https://versionhistory.googleapis.com/v1/chrome/platforms/mac/channels/stable/versions
+CHROME_VERSION = "159.0.0.0"  # checked 2026-11-30
+
 BROWSER_UA = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    f"(KHTML, like Gecko) Chrome/{CHROME_VERSION} Safari/537.36"
 )
 
 # purpose: "training" = collects content for model training
@@ -65,6 +72,7 @@ BOTS = [
      "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot",
      "source": "https://developers.openai.com/api/docs/bots"},
     {"token": "OAI-SearchBot", "vendor": "OpenAI", "purpose": "search", "live": True,
+     # OpenAI's published example string, kept as-is (including its Chrome version).
      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot",
      "source": "https://developers.openai.com/api/docs/bots"},
     {"token": "ChatGPT-User", "vendor": "OpenAI", "purpose": "user", "live": True,
@@ -86,13 +94,13 @@ BOTS = [
      "ua": "Mozilla/5.0 (compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)",
      "source": "https://docs.perplexity.ai/guides/bots"},
     {"token": "Googlebot", "vendor": "Google", "purpose": "search", "live": True,
-     "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Googlebot/2.1; +http://www.google.com/bot.html) Chrome/131.0.0.0 Safari/537.36",
+     "ua": f"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Googlebot/2.1; +http://www.google.com/bot.html) Chrome/{CHROME_VERSION} Safari/537.36",
      "source": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"},
     {"token": "Google-Extended", "vendor": "Google", "purpose": "training", "live": False,
      "ua": None,
      "source": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"},
     {"token": "bingbot", "vendor": "Microsoft Bing", "purpose": "search", "live": True,
-     "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/131.0.0.0 Safari/537.36",
+     "ua": f"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/{CHROME_VERSION} Safari/537.36",
      "source": "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0"},
     {"token": "Applebot", "vendor": "Apple", "purpose": "search", "live": True,
      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)",
@@ -270,11 +278,18 @@ def curl_fetch(url, ua, timeout):
             "headers": headers, "text": text, "via": "curl"}
 
 
-def site_pattern(bots):
+def site_pattern(bots, baseline=None):
     """Plain-English reading of the live results across all bots.
 
     Returns (code, explanation). Uses each bot's final result (after the curl re-test).
+    baseline is the homepage's normal-browser response; if it failed, that comes first.
     """
+    if baseline is not None and (baseline.get("status") is None or baseline["status"] >= 400):
+        b_state = f"HTTP {baseline['status']}" if baseline.get("status") else "no response"
+        return "baseline_failed", (
+            f"The normal browser request failed ({b_state}), so blocks can't be pinned on AI bots: the site may "
+            "reject automated requests, be down, or be having a server error. Bots that got the real page count "
+            "as allowed. robots.txt results are unaffected. Not reported as an AI-specific block.")
     final = {b["token"]: {l["result"] for l in b["live"]} for b in bots if b["live"]}
     bad = {"blocked", "challenge"}
     search_blocked = all(final.get(t, set()) & bad for t in ("Googlebot", "bingbot"))
@@ -347,15 +362,22 @@ def classify(bot_resp, baseline):
     """Compare a bot response with the browser baseline.
 
     Returns (result, detail). result is one of:
-      ok, blocked, challenge, different, error, baseline_failed
+      ok, blocked, challenge, different, error
+    If the browser request itself failed, each bot is judged on its own response
+    (no size comparison), and site_pattern() reports baseline_failed.
     """
-    if baseline.get("status") is None or baseline["status"] >= 400:
-        return "baseline_failed", "the normal browser request also failed, so this comparison is not meaningful"
     if bot_resp.get("status") is None:
         return "error", "no response: " + bot_resp.get("error", "unknown error")
     st = bot_resp["status"]
     if bot_resp.get("headers", {}).get("cf-mitigated", "").lower() == "challenge":
         return "challenge", f"HTTP {st} with header cf-mitigated: challenge (Cloudflare challenge page)"
+    if baseline.get("status") is None or baseline["status"] >= 400:
+        b_state = f"HTTP {baseline['status']}" if baseline.get("status") else "no response"
+        if st in BLOCK_STATUSES or st >= 400:
+            return "blocked", f"HTTP {st} (the browser request failed too: {b_state}, so this can't be pinned on the bot)"
+        if _markers(bot_resp.get("text", "")):
+            return "challenge", f"HTTP {st} but the page shows bot-check text (no browser comparison: {b_state})"
+        return "ok", f"HTTP {st}, {bot_resp.get('bytes', 0)} bytes (no browser comparison: the browser request got {b_state})"
     new_markers = _markers(bot_resp.get("text", "")) - _markers(baseline.get("text", ""))
     if st in BLOCK_STATUSES or st >= 400:
         extra = f"; page text includes {sorted(new_markers)}" if new_markers else ""
@@ -510,7 +532,7 @@ def run(url, inner=None, timeout=20, delay=0.4):
                             entry["detail"] += f" (confirmed with curl: {d2})"
                 row["live"].append(entry)
         results.append(row)
-    code, explanation = site_pattern(results)
+    code, explanation = site_pattern(results, baseline_home)
     for row in results:
         row["key_finding"] = (code == "ai_specific_block_likely"
                               and any(r["allowed"] for r in row["robots"])
@@ -551,7 +573,10 @@ def summarize(r):
                         " (no rule)" if x["group"] is None else "") for x in b["robots"][:1])
         if len({x["allowed"] for x in b["robots"]}) > 1:
             rob += " / inner page differs"
-        live = ", ".join(f"{l['page']}: {l['result']}" + (f" HTTP {l['status']}" if l["status"] else "") for l in b["live"]) \
+        not_comparable = r["pattern"]["code"] in ("baseline_failed", "fake_bot_filter_likely")
+        live = ", ".join(f"{l['page']}: {l['result']}" + (f" HTTP {l['status']}" if l["status"] else "")
+                         + (" (not comparable)" if not_comparable and l["result"] in ("blocked", "challenge") else "")
+                         for l in b["live"]) \
             or "robots.txt rule only (this token never crawls by itself)"
         flag = "  <-- KEY FINDING: robots.txt allows, server blocks AI bots" if b["key_finding"] else ""
         lines.append(f"{b['token']:<18}{b['vendor']:<16}{b['purpose']:<10}{rob[:33]:<34}{live}{flag}")

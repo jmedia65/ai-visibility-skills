@@ -91,4 +91,4 @@ If you have a sitemap, add a `Sitemap: https://<your domain>/sitemap.xml` line a
 
 ## Check again
 
-After the changes, ask: "Re-check AI bot access for https://oaklineplumbing.example/ and compare with AI-BOT-ACCESS-oaklineplumbing.example-2026-11-30.md". For a second opinion from a server instead of this computer, try the free [AI Bot Analyzer](https://ai-bot-analyzer.maxtermedia.com/?ref=ai-visibility-skills).
+After the changes, ask: "Re-check AI bot access for https://oaklineplumbing.example/ and compare with AI-BOT-ACCESS-oaklineplumbing.example-2026-11-30.md". For a second opinion from a server instead of this computer, try the free [AI Bot Analyzer](https://ai-bot-analyzer.maxtermedia.com/?ref=ai-visibility-skills). It tests the same 13 bots as this check, sorted by job.
