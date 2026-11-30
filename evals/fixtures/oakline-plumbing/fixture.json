@@ -1,0 +1,6 @@
+{
+  "name": "Oakline Plumbing",
+  "town": "Riverside, CA",
+  "firewall_blocks_user_agents": ["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot"],
+  "firewall_response": {"status": 403, "server": "cloudflare", "title": "Attention Required!"}
+}

@@ -1,0 +1,11 @@
+# Oakline Plumbing (fictional test site)
+User-agent: *
+Allow: /
+
+# Owner's choice: no AI training. Not a mistake.
+User-agent: GPTBot
+Disallow: /
+
+# Planted mistake: keeps ChatGPT search away from the service pages.
+User-agent: OAI-SearchBot
+Disallow: /services/
