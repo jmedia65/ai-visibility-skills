@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.3.0 (2026-11-30)
+
+- **New skill: `ai-page-optimizer`.** Improves one page (a service page, the homepage, a location or about page) following Google's own guidance for its AI features, not AI tricks. Checks that the page can be indexed and reached by AI search bots, the title and meta description, an opening that says who, what and where, specifics only the business can give, how pricing works, proof, the next step, links and structured data. Gives the top 5 changes, drop-in rewrites, answers to customers' real questions, questions for the owner, and a corrected JSON-LD block using current schema.org types. It can apply the edits in the site's own code after showing them. Google's guidance is in `references/page-rules.md` (checked 2026-11-30).
+- **`gbp-audit`: Google's statement on AI.** Google's guide to its generative AI features says Business Profiles can help a business be visible in AI responses. The skill, report and README now say so, without promising how.
+- **`gbp-audit`: "Found on the website along the way"**, an optional report section for problems a customer would hit after clicking through from the profile (broken booking links, placeholder text, an old name).
+- **Crawler check: better test page.** When it picks an inner page to test, it now skips privacy, terms and other legal pages if anything else is linked.
+- Trigger evals cover four skills with cross-skill checks (60 cases). The fixture's drain cleaning page has 8 planted page problems.
+
 ## 2.2.1 (2026-11-30)
 
 - **Fix: two skills could fail to load in strict tools.** The descriptions of `ai-bot-access-check` and `gbp-audit` contained a colon that strict YAML readers (GitHub's preview, and possibly Codex and other installers) reject. All skill descriptions are now quoted, and a test blocks unquoted colons from coming back.

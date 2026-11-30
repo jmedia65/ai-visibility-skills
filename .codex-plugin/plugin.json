@@ -1,6 +1,6 @@
 {
   "name": "ai-visibility-skills",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "description": "Agent Skills for auditing and fixing how local and regulated service businesses show up in AI search (ChatGPT, Claude, Perplexity, Gemini, Google AI Overviews). Evidence for every finding, concrete next fixes.",
   "author": {
     "name": "Max Braglia",
@@ -26,7 +26,7 @@
   "interface": {
     "displayName": "AI Visibility Skills",
     "shortDescription": "AI search audits and fixes",
-    "longDescription": "Agent Skills for marketers, agencies and consultants who look after local and regulated service businesses. Audit how visible a business is to ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews, check whether AI crawlers can reach its site, and audit its Google Business Profile against Google's rules and local competitors. No paid tools or API keys. Every finding comes with evidence, and every report ends with concrete fixes.",
+    "longDescription": "Agent Skills for marketers, agencies and consultants who look after local and regulated service businesses. Audit how visible a business is to ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews, check whether AI crawlers can reach its site, audit its Google Business Profile, and improve its key pages following Google's own guidance. No paid tools or API keys. Every finding comes with evidence, and every report ends with concrete fixes.",
     "developerName": "Max Braglia",
     "category": "Marketing",
     "capabilities": [

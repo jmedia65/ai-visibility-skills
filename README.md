@@ -15,8 +15,8 @@ Built for the marketers, agencies, freelancers and consultants who look after de
 | [`ai-visibility-audit`](skills/ai-visibility-audit/SKILL.md) | Full audit of a business's AI visibility, with the five next fixes ranked by impact and effort | Available |
 | [`ai-bot-access-check`](skills/ai-bot-access-check/SKILL.md) | Can ChatGPT, Claude, Perplexity and Google reach the site? Finds robots.txt and firewall blocks and gives a ready-to-paste fix. The agent version of the free [AI Bot Analyzer](https://ai-bot-analyzer.maxtermedia.com/?ref=ai-visibility-skills) | Available |
 | [`gbp-audit`](skills/gbp-audit/SKILL.md) | Google Business Profile audit against Google's own rules and the top local competitors, from a link or a few screenshots, with ready-to-paste drafts: description, categories, services, posts, review request and replies | Available |
-| `ai-page-optimizer` | Reworks one page so AI tools can understand, quote and recommend it, including corrected structured data | Coming next |
-| `ai-content-plan` | What to write next, based on the business's own site, customer questions and Search Console | Coming |
+| [`ai-page-optimizer`](skills/ai-page-optimizer/SKILL.md) | Improves one page so Google, AI search and customers pick it, following Google's own guidance: drop-in rewrites, answers to real customer questions and corrected structured data | Available |
+| `ai-content-plan` | What to write next, based on the business's own site, customer questions and Search Console | Coming next |
 
 ⭐ **Star the repo** if it's useful. To hear when a new skill ships, click **Watch → Custom → Releases**.
 
@@ -220,7 +220,31 @@ You get:
 - **you vs the top local competitors**: category, rating and review count,
 - **drafts ready to paste:** a description within Google's 750-character limit, category picks with the evidence behind them, a services list from the website, post ideas, a review request for every customer, and reply templates.
 
-Every rule it applies links to Google's own help pages ([google-rules.md](skills/gbp-audit/references/google-rules.md)), and anything it couldn't see is marked "needs the owner", never guessed. Google hasn't published how its AI features use Business Profiles, so the skill doesn't pretend to know. Here's a [sample report](skills/gbp-audit/examples/sample-report.md) for a fictional plumber.
+Every rule it applies links to Google's own help pages ([google-rules.md](skills/gbp-audit/references/google-rules.md)), and anything it couldn't see is marked "needs the owner", never guessed. Google says Business Profiles can help a business show up in its AI responses, but not exactly how, so the skill follows Google's published rules instead of guessing. Here's a [sample report](skills/gbp-audit/examples/sample-report.md) for a fictional plumber.
+
+## AI Page Optimizer
+
+Pick one page, usually the main service page, and make it the clearest, most specific answer for the customers it's meant for.
+
+**Google's advice, not AI tricks.** Google says there's no special way to write for its AI features: no chopping pages into chunks, no AI-only files, no special markup. What works is a helpful page built on what only this business knows. That's what this skill does, using the business's own facts. Ask:
+
+```
+Optimize https://example.com/services/drain-cleaning/ for AI search
+```
+
+```
+Why isn't our water heater page showing up in ChatGPT or Google? https://example.com/water-heaters/
+```
+
+It reads the page, checks that search engines and AI search bots can reach it, and asks you one thing that matters most: **the questions customers actually ask** about the service. You get:
+
+- **the top 5 changes** for that page, starting with anything that keeps it out of search or AI answers,
+- **a new title and meta description**, side by side with the current ones,
+- **drop-in rewrites** in the business's voice: a clear opening, missing sections such as how the work is done or how pricing works, and a visible block that answers customers' real questions,
+- **a complete, corrected structured data block** (the hidden code that describes the business to machines), using current schema.org types,
+- **questions for the owner** where a fact is missing. It never invents prices, credentials or reviews, marking anything unconfirmed `[confirm]`, and it never removes required disclaimers.
+
+Run it inside the website's own code and it can make the edits for you, after showing you the changes. Here's a [sample report](skills/ai-page-optimizer/examples/sample-report.md) for a fictional plumber.
 
 ## Requirements
 
