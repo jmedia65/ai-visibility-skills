@@ -64,11 +64,15 @@ Re-audit https://example.com and compare with last month's report
 
 ### Codex
 
+**In the app:** open **Plugins**, choose **Add plugin marketplace**, enter `jmedia65/ai-visibility-skills` as the source (leave the other fields as they are) and click **Add marketplace**. Then install **ai-visibility-skills** from the **Personal** tab and start a new chat.
+
+**In a terminal** (Codex CLI):
+
 ```bash
 codex plugin marketplace add jmedia65/ai-visibility-skills
 ```
 
-Then start `codex`, type `/plugins`, and install **AI Visibility Skills**.
+Then start `codex`, type `/plugins`, and install **ai-visibility-skills**.
 
 ### Other agents (Cursor and more)
 
