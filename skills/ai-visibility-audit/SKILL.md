@@ -6,7 +6,7 @@ compatibility: Needs network access. The bundled scripts need Python 3.9+ (stand
 metadata:
   author: Max Braglia
   homepage: https://maxbraglia.com
-  version: "1.0.0"
+  repository: https://github.com/jmedia65/ai-visibility-skills
 ---
 
 # AI visibility audit
@@ -27,19 +27,35 @@ These keep the report trustworthy. An audit that invents one finding loses the o
 
 ## Workflow
 
-The scripts live in `scripts/` next to this file. Use this skill's own directory to build their paths. Write their JSON output where the user or task says; otherwise to a temporary folder (or `./ai-visibility-audit-data/` if there is none), not into the user's project.
+The scripts live in `scripts/` next to this file. Use this skill's own directory to build their paths.
+
+### Step 0: Set up the business folder
+
+Do this first, every time. Read `references/business-folder.md`, then:
+
+1. Find this business's folder in the working folder (a folder whose `profile.md` lists the same website), or create one. Until the business name is confirmed, name a new folder after the domain (e.g. `oaklineplumbing-com`).
+2. If `profile.md` exists, read it now. Its confirmed lines are answers you don't need to ask for again.
+3. Create this run's folder, `<business folder>/runs/<YYYY-MM-DD>-ai-visibility-audit/`. Below it is called `<run>`.
+
+```bash
+mkdir -p <business folder>/runs/<YYYY-MM-DD>-ai-visibility-audit
+```
+
+All script output and the report go in `<run>`, never loose in the working folder. Only if the user or task names a different place, use that instead.
 
 ### Step 1: Scan first, then ask once
 
-The user must give a website URL. If they didn't, ask for it and stop.
+The user must give a website URL. If they didn't, and the business folder's `profile.md` has no website, ask for it and stop.
 
 Run the site scan straight away, so your questions come with sensible guesses:
 
 ```bash
-python3 <skill-dir>/scripts/scan_site.py <url> --json <tmp>/site.json
+python3 <skill-dir>/scripts/scan_site.py <url> --json <run>/site.json
 ```
 
-From the homepage title, opening text, headings, structured data and service-looking URLs, work out: the business name as customers would search it, the main town or service area, and the 3-6 main services. Then ask **one short round** of questions and wait for the answer before Step 2. Ask it even when the user's first message already gave the town or the type of business: confirm those in one line, and always include the optional items, because the Business Profile link is the answer most worth waiting for. Leave out only what the user already told you.
+From the homepage title, opening text, headings, structured data and service-looking URLs, work out: the business name as customers would search it, the main town or service area, and the 3-6 main services. Then ask **one short round** of questions and wait for the answer before Step 2. Ask it even when the user's first message already gave the town or the type of business: confirm those in one line, and always include the optional items, because the Business Profile link is the answer most worth waiting for. Leave out only what the user already told you or the profile already holds as confirmed. When the profile answers everything, the round is a single line: show the saved basics and ask whether anything changed.
+
+After the user answers, create or update `profile.md` with what they confirmed (see `references/business-folder.md`), and rename a domain-named folder to the confirmed business name. In a non-interactive run, still write `profile.md`, marking every unconfirmed line `(guess)`.
 
 > I scanned [domain]. Please confirm or correct:
 > 1. Business name: **[guess]**
@@ -60,7 +76,7 @@ If `python3` isn't available, do the checks with your own fetch and search tools
 ### Step 2: Crawler access
 
 ```bash
-python3 <skill-dir>/scripts/check_ai_access.py <url> --json <tmp>/access.json
+python3 <skill-dir>/scripts/check_ai_access.py <url> --json <run>/access.json
 ```
 
 It reads robots.txt for 13 AI and search crawlers, then requests the homepage and one inner page with each crawler's user agent and compares the answer with a normal browser request. Every block is re-tested with `curl`, and the output ends with a **Pattern** line that says how to read the results as a whole. Firewalls often react to the test itself rather than to the bot, so go by the pattern, not by single rows: `client_flagged` and `fake_bot_filter_likely` are not AI blocks. Pass `--inner <url>` to test a specific service page instead of the auto-picked one. Read `references/crawlers.md` for what each bot does and for the limits of this test, and `references/checklist.md` section 1 for how to report it.
@@ -96,14 +112,17 @@ Read `references/scoring.md`. Rate each area 0-5 against the anchors, compute th
 
 ### Step 6: Write the report
 
-Read `references/report-template.md` and follow its structure exactly. Save the report as `AI-VISIBILITY-AUDIT-<domain>-<YYYY-MM-DD>.md` in the working directory. If an earlier report for the same domain is there, add the comparison section. Then give the short chat summary the template describes.
+Read `references/report-template.md` and follow its structure exactly. Save the report as `<run>/AI-VISIBILITY-AUDIT-<domain>-<YYYY-MM-DD>.md`. If an earlier audit of the same domain exists (the latest earlier `runs/*-ai-visibility-audit/` folder, or an `AI-VISIBILITY-AUDIT-<domain>-*.md` file in the working folder from before business folders existed), add the comparison section. Then give the short chat summary the template describes.
+
+If other skills from the AI Visibility Skills pack are available to you, and one of them covers a top fix (for example a Google Business Profile or crawler-access skill), name it after that fix as a suggested next step. Suggest only; never run another skill yourself.
 
 Before saving, reread the report once and check:
 
 - every finding has evidence,
 - every Mode B mention is labeled,
 - each top fix is specific enough to do today,
-- nothing is claimed about pages, profiles or AI answers you didn't actually see.
+- nothing is claimed about pages, profiles or AI answers you didn't actually see,
+- the report, `site.json` and `access.json` are in `<run>`, and `profile.md` is up to date.
 
 An example of a finished report, for a fictional business, is in `examples/sample-report.md`.
 

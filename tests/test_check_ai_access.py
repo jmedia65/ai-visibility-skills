@@ -1,4 +1,4 @@
-"""Tests for scripts/check_ai_access.py. Standard library only.
+"""Tests for shared/scripts/check_ai_access.py. Standard library only.
 
 Run from the repo root:  python3 -m unittest discover tests
 """
@@ -8,7 +8,7 @@ import threading
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "shared" / "scripts"))
 import check_ai_access as cac  # noqa: E402
 
 HOME = ("<html><head><title>Oakline Plumbing | Plumbers in Riverside</title></head><body>"

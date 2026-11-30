@@ -1,6 +1,6 @@
 # Report template
 
-Save as `AI-VISIBILITY-AUDIT-<domain>-<YYYY-MM-DD>.md` in the working directory (domain without `www.`, e.g. `AI-VISIBILITY-AUDIT-oaklineplumbing.com-2026-03-02.md`), so re-audits don't overwrite earlier reports.
+Save as `AI-VISIBILITY-AUDIT-<domain>-<YYYY-MM-DD>.md` in this run's folder, `<business folder>/runs/<YYYY-MM-DD>-ai-visibility-audit/` (domain without `www.`, e.g. `AI-VISIBILITY-AUDIT-oaklineplumbing.com-2026-03-02.md`). See `business-folder.md`.
 
 Writing rules:
 
@@ -120,7 +120,7 @@ Show in chat, in this order, nothing more:
 
 ## Re-audit comparison
 
-If an earlier `AI-VISIBILITY-AUDIT-<same domain>-*.md` exists in the working directory, read its scorecard and add a section after the Scorecard:
+If an earlier `AI-VISIBILITY-AUDIT-<same domain>-*.md` exists (in the latest earlier `runs/*-ai-visibility-audit/` folder, or in the working folder from before business folders existed), read its scorecard and add a section after the Scorecard:
 
 ```markdown
 ### Change since [previous date]

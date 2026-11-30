@@ -1,4 +1,4 @@
-"""Tests for scripts/scan_site.py against a fictional local site.
+"""Tests for shared/scripts/scan_site.py against a fictional local site.
 
 Run from the repo root:  python3 -m unittest discover tests
 """
@@ -10,7 +10,7 @@ import threading
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "shared" / "scripts"))
 import scan_site  # noqa: E402
 
 BIZ = {"@context": "https://schema.org", "@type": "Plumber", "name": "Oakline Plumbing",
