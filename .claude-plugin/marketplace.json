@@ -1,19 +1,17 @@
 {
-  "name": "ai-visibility-audit",
+  "name": "ai-visibility-skills",
   "owner": {
     "name": "Max Braglia",
     "url": "https://maxbraglia.com"
   },
   "metadata": {
-    "description": "AI visibility audit skill for local and regional service businesses.",
-    "version": "1.0.0"
+    "description": "AI Visibility Skills: AI search audits and fixes for local and regulated service businesses."
   },
   "plugins": [
     {
-      "name": "ai-visibility-audit",
+      "name": "ai-visibility-skills",
       "source": "./",
-      "description": "Audit how visible a local service business is to AI assistants and get the five next fixes, with evidence.",
-      "version": "1.0.0",
+      "description": "Agent Skills for auditing and fixing how local and regulated service businesses show up in AI search (ChatGPT, Claude, Perplexity, Gemini, Google AI Overviews). Evidence for every finding, concrete next fixes.",
       "category": "marketing"
     }
   ]

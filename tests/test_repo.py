@@ -1,0 +1,96 @@
+"""Repo-level checks: manifests agree, skills are well-formed, shared copies are current.
+
+Run from the repo root:  python3 -m unittest discover tests
+"""
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import sync_shared  # noqa: E402
+
+PACK = "ai-visibility-skills"
+
+
+def load(rel):
+    return json.loads((ROOT / rel).read_text(encoding="utf-8"))
+
+
+def frontmatter(path):
+    text = path.read_text(encoding="utf-8")
+    m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    if not m:
+        return {}
+    fields = {}
+    for line in m.group(1).splitlines():
+        if line and not line.startswith(" ") and ":" in line:
+            key, value = line.split(":", 1)
+            fields[key.strip()] = value.strip()
+    return fields
+
+
+class TestManifests(unittest.TestCase):
+    def test_names_match(self):
+        self.assertEqual(load(".claude-plugin/plugin.json")["name"], PACK)
+        self.assertEqual(load(".codex-plugin/plugin.json")["name"], PACK)
+        for rel in (".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json"):
+            mkt = load(rel)
+            self.assertEqual(mkt["name"], PACK, rel)
+            self.assertEqual([p["name"] for p in mkt["plugins"]], [PACK], rel)
+
+    def test_one_version_everywhere(self):
+        version = load(".claude-plugin/plugin.json")["version"]
+        self.assertRegex(version, r"^\d+\.\d+\.\d+$")
+        self.assertEqual(load(".codex-plugin/plugin.json")["version"], version)
+        # Claude Code: set the version in plugin.json only, never also in the marketplace entry.
+        for entry in load(".claude-plugin/marketplace.json")["plugins"]:
+            self.assertNotIn("version", entry)
+        changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        first = re.search(r"^## \[?(\d+\.\d+\.\d+)", changelog, re.M)
+        self.assertIsNotNone(first, "CHANGELOG.md needs a '## x.y.z' heading")
+        self.assertEqual(first.group(1), version, "latest CHANGELOG entry must match the plugin version")
+
+    def test_codex_policy(self):
+        for p in load(".agents/plugins/marketplace.json")["plugins"]:
+            self.assertIn(p["policy"]["installation"], {"AVAILABLE", "INSTALLED_BY_DEFAULT", "NOT_AVAILABLE"})
+            self.assertIn("category", p)
+
+
+class TestSkills(unittest.TestCase):
+    def skill_dirs(self):
+        dirs = sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir())
+        self.assertTrue(dirs, "no skills found")
+        return dirs
+
+    def test_frontmatter(self):
+        for d in self.skill_dirs():
+            fm = frontmatter(d / "SKILL.md")
+            name, desc = fm.get("name", ""), fm.get("description", "")
+            self.assertEqual(name, d.name, f"{d.name}: name must match folder")
+            self.assertRegex(name, r"^[a-z0-9]+(-[a-z0-9]+)*$")
+            self.assertLessEqual(len(name), 64)
+            self.assertTrue(desc, f"{d.name}: description missing")
+            self.assertLessEqual(len(desc), 1024, f"{d.name}: description over 1024 characters")
+            self.assertNotIn("version", fm, f"{d.name}: the pack version lives in the plugin manifests")
+
+    def test_referenced_files_exist(self):
+        for d in self.skill_dirs():
+            text = (d / "SKILL.md").read_text(encoding="utf-8")
+            for rel in set(re.findall(r"`((?:references|scripts|examples)/[\w./-]+)`", text)):
+                self.assertTrue((d / rel).is_file(), f"{d.name}: SKILL.md mentions missing {rel}")
+
+    def test_no_root_skill(self):
+        # A SKILL.md at the root would make Claude Code load the repo as one skill.
+        self.assertFalse((ROOT / "SKILL.md").exists())
+
+
+class TestSharedCopies(unittest.TestCase):
+    def test_in_sync(self):
+        self.assertEqual(sync_shared.drift(), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

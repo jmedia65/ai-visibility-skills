@@ -1,14 +1,124 @@
 <img src=".claude-plugin/icon.png" alt="" width="96" align="right">
 
-# AI Visibility Audit
+# AI Visibility Skills
 
-An Agent Skill that checks how visible a local or regional service business is to AI assistants (ChatGPT, Claude, Perplexity, Gemini, Google AI Overviews and AI Mode) and gives the owner the five next fixes, ranked by impact and effort, with evidence for every finding.
+Free, open-source Agent Skills that check and fix how local and regulated service businesses show up in AI search: ChatGPT, Claude, Perplexity, Gemini, Google AI Overviews and AI Mode. Every finding comes with evidence, and every report ends with fixes you can do this week.
 
-Built for owners and marketers of dentists, law firms, accountants, clinics, contractors, agencies, consultants, home services and similar businesses, and for the freelancers who audit them. Works with Claude Code, Claude Cowork, Codex, Cursor and other tools that support [Agent Skills](https://agentskills.io).
+Built for the marketers, agencies, freelancers and consultants who look after dentists, law firms, accountants, advisory firms, clinics, contractors, home services and similar businesses, and for owners who do it themselves. Works with Claude Code, Codex, Cursor and other tools that support [Agent Skills](https://agentskills.io).
 
-## What you get
+## The skills
 
-A report saved as `AI-VISIBILITY-AUDIT-<domain>-<date>.md`, plus a short summary in chat. Here's an excerpt from the [full sample report](examples/sample-report.md) for a fictional plumber:
+| Skill | What it does | Status |
+|---|---|---|
+| [`ai-visibility-audit`](skills/ai-visibility-audit/SKILL.md) | Full audit of a business's AI visibility, with the five next fixes ranked by impact and effort | Available |
+| `ai-bot-access-check` | Can ChatGPT, Claude, Perplexity and Google reach the site? Finds robots.txt and firewall blocks and gives a ready-to-paste fix. The agent version of the free [AI Bot Analyzer](https://ai-bot-analyzer.maxtermedia.com/?ref=ai-visibility-skills) | Coming next |
+| `gbp-audit` | Google Business Profile gaps compared with the top local competitors, with a drafted description, categories and review plan | Coming |
+| `ai-page-optimizer` | Reworks one page so AI tools can understand, quote and recommend it, including corrected structured data | Coming |
+| `ai-content-plan` | What to write next, based on the business's own site, customer questions and Search Console | Coming |
+
+⭐ **Star the repo** if it's useful. To hear when a new skill ships, click **Watch → Custom → Releases**.
+
+## Quick start
+
+### Claude Code
+
+You need [Claude Code](https://claude.com/product/claude-code), in the Claude desktop app or in a terminal.
+
+**1. Install.** Open a terminal and run:
+
+```bash
+claude plugin install ai-visibility-skills --marketplace jmedia65/ai-visibility-skills
+```
+
+On Claude Code older than 2.1.275, use these two commands instead:
+
+```bash
+claude plugin marketplace add jmedia65/ai-visibility-skills
+```
+
+```bash
+claude plugin install ai-visibility-skills@ai-visibility-skills
+```
+
+**2. Open Claude Code in a folder.** In the Claude desktop app, start a new session in the Code tab and choose a folder. Or, in a terminal, go to a folder and type `claude`. A dedicated folder such as `ai-visibility` works best: each business you check gets its own subfolder there.
+
+**3. Ask in plain words:**
+
+```
+Audit https://example.com for a plumbing business in Riverside
+```
+
+The skill scans the site, then asks a few quick questions. Have the Google Business Profile link ready: search the business name on Google, click **Share** on its business panel, and copy the link (it starts with `share.google/`).
+
+**Tip:** the desktop app gives the most complete audit. Its built-in browser lets the skill read the Google profile and check real Google AI Overviews.
+
+More things to ask:
+
+```
+Why doesn't ChatGPT recommend us? Our site is https://example.com, we're a family dental practice in Oak Park
+```
+
+```
+Re-audit https://example.com and compare with last month's report
+```
+
+### Codex
+
+```bash
+codex plugin marketplace add jmedia65/ai-visibility-skills
+```
+
+Then start `codex`, type `/plugins`, and install **AI Visibility Skills**.
+
+### Other agents (Cursor and more)
+
+Needs Node.js 22.20 or later. Install every skill:
+
+```bash
+npx skills add jmedia65/ai-visibility-skills -g
+```
+
+Or just one:
+
+```bash
+npx skills add jmedia65/ai-visibility-skills --skill ai-visibility-audit -g
+```
+
+Or download this repository and copy the folders you want from `skills/` into your agent's skills folder.
+
+### Update or remove
+
+```bash
+claude plugin update ai-visibility-skills@ai-visibility-skills
+```
+
+```bash
+claude plugin uninstall ai-visibility-skills@ai-visibility-skills
+```
+
+In Codex, `codex plugin marketplace upgrade` fetches the latest version.
+
+## One folder per business
+
+The skills keep each business's facts and history together, so you can look after many businesses from one place:
+
+```
+ai-visibility/
+  oakline-plumbing/
+    profile.md                          name, website, town, services, profile link, competitors, voice
+    runs/
+      2026-12-02-ai-visibility-audit/   the report and the data behind it
+  riverside-family-dental/
+    ...
+```
+
+The first skill you run asks a few questions and saves the confirmed answers in `profile.md`. The next skill reads it first and only asks for what's missing. Re-audits find the earlier report on their own. The folders stay on your computer; don't commit client folders to a public repository.
+
+## AI Visibility Audit
+
+### What you get
+
+A report saved in the business's `runs/` folder, plus a short summary in chat. Here's an excerpt from the [full sample report](skills/ai-visibility-audit/examples/sample-report.md) for a fictional plumber:
 
 > **Score: 51 / 100** (scored on 7 of 7 areas). This is a trend line for comparing future audits, not a grade.
 >
@@ -26,63 +136,7 @@ A report saved as `AI-VISIBILITY-AUDIT-<domain>-<date>.md`, plus a short summary
 
 Every report has: a 3-sentence summary, the top 5 fixes, a scorecard, findings by area with evidence (URLs, quotes, status codes), the AI answer test, what wasn't checked and why, and a re-audit suggestion.
 
-## Quick start
-
-You need [Claude Code](https://claude.com/product/claude-code), in the Claude desktop app or in a terminal.
-
-**1. Install.** Open a terminal and run these two commands:
-
-```bash
-claude plugin marketplace add jmedia65/ai-visibility-audit
-```
-
-```bash
-claude plugin install ai-visibility-audit@ai-visibility-audit
-```
-
-**2. Open Claude Code in a folder.** In the Claude desktop app, start a new session in the Code tab and choose a folder. Or, in a terminal, go to a folder and type `claude`. Reports are saved in that folder, so a dedicated folder such as `ai-audits` keeps them together.
-
-**3. Ask in plain words:**
-
-```
-Audit https://example.com for a plumbing business in Riverside
-```
-
-The skill scans the site, then asks a few quick questions. Have your Google Business Profile link ready: search your business name on Google, click **Share** on your business panel, and copy the link (it starts with `share.google/`).
-
-**Tip:** the desktop app gives the most complete audit. Its built-in browser lets the skill read your Google profile and check real Google AI Overviews.
-
-More things to ask:
-
-```
-Why doesn't ChatGPT recommend us? Our site is https://example.com, we're a family dental practice in Oak Park
-```
-
-```
-Re-audit https://example.com and compare with last month's report
-```
-
-### Update or remove
-
-```bash
-claude plugin update ai-visibility-audit@ai-visibility-audit
-```
-
-```bash
-claude plugin uninstall ai-visibility-audit@ai-visibility-audit
-```
-
-### Other agents (Codex, Cursor and more)
-
-Needs Node.js 22.20 or later:
-
-```bash
-npx skills add jmedia65/ai-visibility-audit -g
-```
-
-Or download this repository and copy the folder, named `ai-visibility-audit`, into your agent's skills folder.
-
-## What it checks
+### What it checks
 
 | Area | What it looks at |
 |---|---|
@@ -94,9 +148,9 @@ Or download this repository and copy the folder, named `ai-visibility-audit`, in
 | 6. Content quality | Whether articles are original or copied word for word on other sites, on-topic, fresh, and lead to a next step |
 | 7. AI answer test | 5-8 prospect-style prompts: an automatic web search approximation, up to 3 real Google AI Overview spot checks (if a browser is available), and a scorecard for you to run the prompts in ChatGPT, Perplexity, Gemini and Google AI Mode |
 
-Each area gets a 0-5 rating. The overall score out of 100 counts only the areas that could be checked, and is capped at 59 if AI tools didn't recommend the business for any prompt (a well-built site that never gets recommended isn't doing well at AI visibility). It's meant as a trend line between audits, not a grade. Details: [references/scoring.md](references/scoring.md).
+Each area gets a 0-5 rating. The overall score out of 100 counts only the areas that could be checked, and is capped at 59 if AI tools didn't recommend the business for any prompt (a well-built site that never gets recommended isn't doing well at AI visibility). It's meant as a trend line between audits, not a grade. Details: [scoring.md](skills/ai-visibility-audit/references/scoring.md).
 
-## Honest limits
+### Honest limits
 
 - **The automatic AI answer test is an approximation.** It shows which pages web search surfaces, the sources AI tools are likely to draw from, not what ChatGPT actually answers. The report labels it everywhere and gives you the prompts to run the real test yourself.
 - **The crawler test runs from your computer,** not from the AI companies' own servers. Firewalls sometimes react to the test itself, so every block is re-tested with a second tool and read as a pattern across all bots before it's reported. A confirmed block is strong evidence, not proof, and the report tells you how to confirm it in your firewall settings.
@@ -105,30 +159,46 @@ Each area gets a 0-5 rating. The overall score out of 100 counts only the areas 
 - **Nothing is guessed.** Anything the audit couldn't see is listed under "What wasn't checked".
 - It is not a rank tracker, a technical SEO crawler or a content writer. It doesn't promise rankings, citations or traffic, and it isn't legal or professional advice.
 
-## Optional connections
+### Optional connections
 
 None are required. If your agent has these connected, the audit uses them:
 
 - **Web search:** enables the automatic AI answer approximation, review lookups and the copied-content check. Without it, those checks are marked "not checked".
-- **A real browser** (a browser pane or extension your agent can use): lets the audit read your Business Profile link and look at a few real Google AI Overviews.
-- **Google Search Console, GA4 or an SEO data tool:** supports findings with real data, such as how many searches are for your business name. The skill asks before using anything that costs credits.
+- **A real browser** (a browser pane or extension your agent can use): lets the audit read the Business Profile link and look at a few real Google AI Overviews.
+- **Google Search Console, GA4 or an SEO data tool:** supports findings with real data, such as how many searches are for the business's name. The skill asks before using anything that costs credits.
 
 ## Requirements
 
-Network access, and Python 3.9 or later for the two bundled scripts (standard library only, nothing to install). `curl`, which comes with macOS, Windows 10+ and most Linux, is used to double-check crawler blocks when present. Without Python, the audit still runs but skips the live crawler test.
+Network access, and Python 3.9 or later for the bundled scripts (standard library only, nothing to install). `curl`, which comes with macOS, Windows 10+ and most Linux, is used to double-check crawler blocks when present. Without Python, the audit still runs but skips the live crawler test.
 
 ## For contributors
+
+Each skill is a self-contained folder in `skills/`. Scripts and references used by more than one skill live in `shared/`: edit them there, then copy them into the skills:
+
+```bash
+python3 tools/sync_shared.py
+```
+
+Run the tests (they also fail if a shared copy is out of date or the manifests disagree):
 
 ```bash
 python3 -m unittest discover tests
 ```
 
+Trigger evals for [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals) live in `evals/`. They make real model calls, so they cost a little each run:
+
 ```bash
-python3 scripts/check_ai_access.py https://example.com
+claude plugin eval . --runs 1
 ```
 
-The crawler list in [references/crawlers.md](references/crawlers.md) and `scripts/check_ai_access.py` was checked against each vendor's documentation on the date shown there. Please include a link to the vendor's official page when proposing changes.
+The crawler list in [shared/references/crawlers.md](shared/references/crawlers.md) and `shared/scripts/check_ai_access.py` was checked against each vendor's documentation on the date shown there. Please include a link to the vendor's official page when proposing changes. See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
-## License and author
+## Built by Max
 
-MIT License. Made by [Max Braglia](https://maxbraglia.com).
+I'm [Max Braglia](https://maxbraglia.com/?ref=ai-visibility-skills). I've spent 20+ years in content, SEO and websites, and I build practical AI tools for marketing.
+
+- **[The Operator's Notebook](https://maxbraglia.substack.com/?ref=ai-visibility-skills):** my newsletter on putting AI to work in marketing. New skills are announced there first.
+- **[MaxterMedia](https://maxtermedia.com/?ref=ai-visibility-skills):** AI implementation, tools and team training for small businesses and marketing teams.
+- **[RIA Marketing Engine](https://riamarketingengine.com/?ref=ai-visibility-skills):** a separate business of mine, offering done-for-you marketing for independent investment advisory firms.
+
+MIT License.
