@@ -6,14 +6,16 @@ Free, open-source Agent Skills that check and fix how local and regulated servic
 
 Built for the marketers, agencies, freelancers and consultants who look after dentists, law firms, accountants, advisory firms, clinics, contractors, home services and similar businesses, and for owners who do it themselves. Works with Claude Code, Codex, Cursor and other tools that support [Agent Skills](https://agentskills.io).
 
+**No paid tools, no API keys, no logins.** Every skill works from what you already have: the website, a profile link, a few screenshots or pasted text. Nothing to subscribe to, and nothing costs credits.
+
 ## The skills
 
 | Skill | What it does | Status |
 |---|---|---|
 | [`ai-visibility-audit`](skills/ai-visibility-audit/SKILL.md) | Full audit of a business's AI visibility, with the five next fixes ranked by impact and effort | Available |
 | [`ai-bot-access-check`](skills/ai-bot-access-check/SKILL.md) | Can ChatGPT, Claude, Perplexity and Google reach the site? Finds robots.txt and firewall blocks and gives a ready-to-paste fix. The agent version of the free [AI Bot Analyzer](https://ai-bot-analyzer.maxtermedia.com/?ref=ai-visibility-skills) | Available |
-| `gbp-audit` | Google Business Profile gaps compared with the top local competitors, with a drafted description, categories and review plan | Coming next |
-| `ai-page-optimizer` | Reworks one page so AI tools can understand, quote and recommend it, including corrected structured data | Coming |
+| [`gbp-audit`](skills/gbp-audit/SKILL.md) | Google Business Profile audit against Google's own rules and the top local competitors, from a link or a few screenshots, with ready-to-paste drafts: description, categories, services, posts, review request and replies | Available |
+| `ai-page-optimizer` | Reworks one page so AI tools can understand, quote and recommend it, including corrected structured data | Coming next |
 | `ai-content-plan` | What to write next, based on the business's own site, customer questions and Search Console | Coming |
 
 ⭐ **Star the repo** if it's useful. To hear when a new skill ships, click **Watch → Custom → Releases**.
@@ -190,6 +192,35 @@ It reads robots.txt for 13 AI and search crawlers, requests the site as each one
 - the exact fix: the lines to change, a complete proposed robots.txt built from the current one, and step-by-step firewall settings (Cloudflare's are included), with how to confirm the change in the security log.
 
 The same limit as the audit applies: requests come from your computer, not the AI companies' servers, so a confirmed block is strong evidence, not proof. Here's a [sample report](skills/ai-bot-access-check/examples/sample-report.md) for a fictional plumber.
+
+## Google Business Profile Audit
+
+The Google Business Profile is what people see when they search for a business on Google or Maps, and most small businesses leave easy wins on it. This skill checks it against Google's own published rules and against the businesses that show up above it.
+
+**No paid tools, no API keys, no logins.** Send whatever is easiest:
+
+- the profile link (if your agent has a browser), or
+- a few screenshots anyone can take: the business panel on Google, its reviews sorted by Newest, and Google's results for "[main service] in [town]", or
+- the details pasted as text.
+
+If you manage the profile, two more screenshots unlock the rest: **Edit profile** (categories and description) and **Performance** (the searches people used to find you). Ask:
+
+```
+Audit the Google Business Profile for Oakline Plumbing in Riverside
+```
+
+```
+Why don't we show up on Google Maps? Here are screenshots of our profile.
+```
+
+You get:
+
+- **"X of Y essentials in place"**, a simple count to compare at the next audit,
+- **the top 5 fixes**, starting with anything that can get the profile suspended (like keywords in the business name), then wrong hours, phone or website link, then the primary category, reviews and content,
+- **you vs the top local competitors**: category, rating and review count,
+- **drafts ready to paste:** a description within Google's 750-character limit, category picks with the evidence behind them, a services list from the website, post ideas, a review request for every customer, and reply templates.
+
+Every rule it applies links to Google's own help pages ([google-rules.md](skills/gbp-audit/references/google-rules.md)), and anything it couldn't see is marked "needs the owner", never guessed. Google hasn't published how its AI features use Business Profiles, so the skill doesn't pretend to know. Here's a [sample report](skills/gbp-audit/examples/sample-report.md) for a fictional plumber.
 
 ## Requirements
 
