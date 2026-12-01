@@ -113,7 +113,7 @@ Contents:
 
 **Fix templates**
 
-- Reviews: "Ask every satisfied customer this month, by text or email, with a direct link to your review page. Aim for [N] new detailed reviews in 60 days." Effort: minutes per week.
+- Reviews: "Ask every customer after each job this month, by text or email, with a direct link to your review page. Aim for [N] new detailed reviews in 60 days." Always **every** customer: asking for reviews is encouraged, but asking only the happy ones (review gating) breaks Google's rules. Effort: minutes per week.
 - Pricing: draft a short "How pricing works" paragraph based only on what the site already implies, marked as a draft.
 
 ---

@@ -19,7 +19,7 @@ Unblocking those bots, fixing the booking link on your Google profile and gettin
 | 1 | Let AI search bots through the firewall | High | Minutes | Web person | 1.1 |
 | 2 | Fix the booking link and Saturday hours on your Google profile | High | Minutes | Owner | 5.1, 5.2 |
 | 3 | Use one business name everywhere | High | Minutes | Owner + web person | 2.2, 5.3 |
-| 4 | Ask every happy customer for a review | High | Minutes a week | Owner | 4.1 |
+| 4 | Ask every customer for a review | High | Minutes a week | Owner | 4.1 |
 | 5 | Give water heaters and emergency call-outs their own pages | High | Hours | Web person | 3.1, 3.2 |
 
 **1. Let AI search bots through the firewall.**
@@ -31,7 +31,7 @@ The "Book online" link on your profile goes to `https://oaklineplumbing.example/
 **3. Use one business name everywhere.**
 Your website header says "Oakline Plumbing", the hidden business details on your site (structured data) say "Oakline Plumbing & Drain LLC", and two directories list "Oakline Plumbing and Heating". Pick one, normally the name on your sign and Google profile, and change the others. Ask your web person to update the structured data and footer; update the directory listings yourself.
 
-**4. Ask every happy customer for a review.**
+**4. Ask every customer for a review.**
 Your profile shows 7 reviews, the newest from 2024. The three plumbers that appeared most in our search approximation show 96 to 212 reviews, most from the last year. After each finished job this month, text the customer a direct link to your review page with one line: "Would you mind sharing how today went? It really helps a small business." Aim for 20 detailed reviews in 60 days. Never offer anything in return for a review.
 
 **5. Give water heaters and emergency call-outs their own pages.**

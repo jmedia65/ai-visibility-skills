@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.3 (2026-12-01)
+
+- **Review advice: ask every customer.** The full audit's fix template, its sample report and the README said to ask every "happy" or "satisfied" customer for a review. Asking for reviews is good practice and stays the recommendation, but Google's rules forbid asking only happy customers (review gating). The wording is now "ask every customer", matching the Google Business Profile Audit.
+
 ## 2.4.2 (2026-11-30)
 
 - **Fix: false results on sites that reject outdated browsers.** The crawler check sent a two-year-old Chrome version (131) in its normal-browser request and in its Googlebot and bingbot strings. Some firewalls reject an outdated Chrome as a fake browser, so on those sites the browser comparison failed and every live result was lost. The script now uses the current stable Chrome (`CHROME_VERSION`, 159), which Google says its crawler tracks. OAI-SearchBot keeps the exact string OpenAI publishes. A test checks the versions match, and another reproduces a firewall that rejects old Chrome.

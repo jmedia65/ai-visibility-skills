@@ -141,7 +141,7 @@ A report saved in the business's `runs/` folder, plus a short summary in chat. H
 > | 1 | Let AI search bots through the firewall | High | Minutes | Web person |
 > | 2 | Fix the booking link and Saturday hours on your Google profile | High | Minutes | Owner |
 > | 3 | Use one business name everywhere | High | Minutes | Owner + web person |
-> | 4 | Ask every happy customer for a review | High | Minutes a week | Owner |
+> | 4 | Ask every customer for a review | High | Minutes a week | Owner |
 > | 5 | Give water heaters and emergency call-outs their own pages | High | Hours | Web person |
 >
 > **1. Let AI search bots through the firewall.** Your site runs behind Cloudflare. When we requested your pages as `OAI-SearchBot` (ChatGPT search), `Claude-SearchBot` and `PerplexityBot`, Cloudflare answered with a "Just a moment..." check page instead of your site...
