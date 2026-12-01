@@ -1,0 +1,12 @@
+{
+  "name": "Harbor Street Tax & Accounting",
+  "town": "Madison, WI",
+  "firewall_blocks_user_agents": [
+    "Claude-SearchBot"
+  ],
+  "firewall_response": {
+    "status": 403,
+    "server": "cloudflare",
+    "title": "Attention Required!"
+  }
+}

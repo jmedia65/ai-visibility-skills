@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.4 (2026-12-01)
+
+- **New test site: a fictional CPA firm.** `evals/fixtures/harbor-street-tax/` is a small accounting firm website with 13 planted problems (a slogan instead of who, what and where, a deprecated schema type, two phone numbers, an accidental `noindex`, near-identical town pages, a search bot blocked in robots.txt and another blocked by the "firewall"), a Search Console export and a list of client questions. It tests the audit and the content plan on a professional-services business, next to the plumber. Serve it with `python3 evals/serve_fixture.py harbor-street-tax`. The planted problems are in its `EXPECTED.md`.
+
 ## 2.4.3 (2026-12-01)
 
 - **Review advice: ask every customer.** The full audit's fix template, its sample report and the README said to ask every "happy" or "satisfied" customer for a review. Asking for reviews is good practice and stays the recommendation, but Google's rules forbid asking only happy customers (review gating). The wording is now "ask every customer", matching the Google Business Profile Audit.
