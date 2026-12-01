@@ -8,6 +8,10 @@ Built for the marketers, agencies, freelancers and consultants who look after de
 
 **No paid tools, no API keys, no logins.** Every skill works from what you already have: the website, a profile link, a few screenshots or pasted text. Nothing to subscribe to, and nothing costs credits.
 
+![The full AI visibility audit running on a fictional CPA firm: the prompt, about four minutes of work sped up, then a score of 45 out of 100 and the top 5 fixes](assets/demo-full-audit.gif)
+
+*The full audit on a fictional accounting firm (about 4 minutes, sped up). The test site is in `evals/fixtures/harbor-street-tax/`.*
+
 ## The skills
 
 | Skill | What it does | Usage |
